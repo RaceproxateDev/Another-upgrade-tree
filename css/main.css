@@ -36,13 +36,9 @@ body, html {
 }
 
 .ui {
-    position: absolute;
-    margin: 0;
-    top: 0;
-    left: 0;
-    width: 100px;
-    height: 100px;
     z-index: 2;
+    top: 0;
+    margin: 0;
 }
 
 .currencyContainer {
@@ -51,6 +47,15 @@ body, html {
     height: 25px; 
     border: 3px solid white; 
     background-color: gray;
+    border-radius: 10px;
+}
+
+.tab {
+    text-align: center; 
+    width: 150px; 
+    height: 50px; 
+    border: 3px solid gray; 
+    background-color: rgb(79, 79, 79);
     border-radius: 10px;
 }
 
@@ -70,9 +75,36 @@ body, html {
     justify-content: space-between;
     align-items: center;
     box-sizing: border-box;
-    padding: 0px 0px;
+    padding: 20px 0px;
     color: white;
     font-family: sans-serif;
+}
+
+.dialogue {
+    z-index: 4;
+    position: fixed;
+    background-color: rgb(71, 70, 70);
+    border: 3px solid gray;
+    width: 1235px;
+    height: 250px;
+
+    left: 10px;
+    top: 400px;
+    text-align: center;
+
+    display: none;
+}
+
+.row {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+
+.col {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
 }
 
 @media only screen and (max-width: 1000px) {

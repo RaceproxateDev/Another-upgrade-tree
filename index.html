@@ -8,16 +8,29 @@
         <link rel="stylesheet" href="css/main.css">
     </head>
     <body>
-        <div class="ui">
-            <h3 class="ui currencyContainer">Points: 0</h3>
+        <div class="col">
+            <div class="ui row">
+                <h3 class="ui currencyContainer" id="pointsDisplayTxt">Points: 0 (+0/s)</h3>
+            </div>
+            <div class="ui row">
+                <button class="ui tab">Settings</button>
+            </div>
         </div>
+
         <canvas id="gameCanvas"></canvas>
+
         <div class="ui panel" id="infoPanel">
-            <button id="infoPanelCloseBtn" style="width: 200px;">X</button>
+            <button id="infoPanelCloseBtn" style="width: 200px;" onclick="closeUpgradeInfo()">X</button>
             <h3 id="infoPanelTitle">Upgrade not selected</h3>
             <p id="infoPanelDesc">Click an Upgrade to view its details.</p>
             <p id="infoPanelCost">Cost: ???</p>
             <button id="infoPanelBtn" style="width: 200px;">Buy</button>
+        </div>
+
+        <div class="ui dialogue" id="dialogueBox">
+            <h1 style="border: 3px solid white; margin: 0;" id="DialogueName">Name</h1>
+            <h3 style="border: 3px solid white; margin: 0; height: 60%;" id="DialogueTxt">Dialogue</h3>
+            <button style="border-radius: 0px; border: 3px solid white; width: 100%;" onclick="nextDialogLine()">Next</button>
         </div>
     </body>
 
@@ -26,6 +39,7 @@
 
     <script src="js/Modules/currencies.js"></script>
     <script src="js/Modules/tree_upgrades.js"></script>
+    <script src="js/Modules/dialogues.js"></script>
 
     <script src="js/utils/savingloading.js"></script>
 

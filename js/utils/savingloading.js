@@ -10,12 +10,13 @@ const settingsInfo = {
 
 function getPlayerData() {
     let s = {
-        stage: 0,
+        dialogues_triggered: [],
 
         points: new OmegaNum(0),
         pointTreeUpgrades: [],
     }
-    for (let x in POINT_TREE_UPGS) s.pointTreeUpgrades[x] = new OmegaNum(0);
+    for (let x in DIALOGUES) s.dialogues_triggered[x] = false;
+    for (let x in POINT_TREE_UPGS) s.pointTreeUpgrades[x] = new OmegaNum(0)
 
     return s;
 }
@@ -97,10 +98,14 @@ function autoSave() {
 }
 
 function resetGame() {
-    if (confirm("Are you sure you want to reset?")) {
+    if (!confirm("Are you sure you want to reset?")) return;
+
+    try {
         player = getPlayerData();
         saveGame();
         location.reload();
+    } catch (e) {
+        console.error("Reset error:", e);
     }
 }
 
@@ -126,9 +131,7 @@ function importData() {
     try {
         let s = JSON.parse(decodeURIComponent(escape(atob(inp))))
 
-        fixSave(s, template)
-
-        player = s;
+        player = fixSave(s, template)
 
         saveGame()
         location.reload()
@@ -139,7 +142,10 @@ function importData() {
 }
 
 function update() {
-    setInterval(autoSave, settingsInfo.savingInterval);
+    updateDialogues();
+
+    player.points = player.points.add(CURRENCIES.points.calcMult().mul(0.1));
+    document.getElementById("pointsDisplayTxt").textContent = `Points: ${format(player.points)} (+${format(CURRENCIES.points.calcMult())}/s)`;
 }
 
 window.addEventListener("load", () => {
@@ -151,3 +157,4 @@ window.addEventListener("beforeunload", () => {
 });
 
 setInterval(autoSave, settingsInfo.savingInterval);
+setInterval(update, 100);
