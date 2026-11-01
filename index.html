@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Upgrade Tree</title>
+
+        <link rel="stylesheet" href="css/main.css">
+    </head>
+    <body>
+        <div class="ui">
+            <h3 class="ui currencyContainer">Points: 0</h3>
+        </div>
+        <canvas id="gameCanvas"></canvas>
+        <div class="ui panel" id="infoPanel">
+            <button id="infoPanelCloseBtn" style="width: 200px;">X</button>
+            <h3 id="infoPanelTitle">Upgrade not selected</h3>
+            <p id="infoPanelDesc">Click an Upgrade to view its details.</p>
+            <p id="infoPanelCost">Cost: ???</p>
+            <button id="infoPanelBtn" style="width: 200px;">Buy</button>
+        </div>
+    </body>
+
+    <script src="js/utils/OmegaNum.js"></script>
+    <script src="js/other/numformatter.js"></script>
+
+    <script src="js/Modules/currencies.js"></script>
+    <script src="js/Modules/tree_upgrades.js"></script>
+
+    <script src="js/utils/savingloading.js"></script>
+
+    <script src="js/utils/canvas.js"></script>
+</html>
