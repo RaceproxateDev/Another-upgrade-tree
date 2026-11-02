@@ -61,6 +61,8 @@ let typingInterval = null
 function startDialogue(dialogueId) {
     let d = DIALOGUES[dialogueId];
 
+    gamePaused = true;
+
     if (current !== null) return;
 
     if (!d || !d.trigger()) return;
@@ -126,6 +128,8 @@ function endDialogue() {
 
     clearInterval(typingInterval);
     isChat = false;
+
+    gamePaused = false;
 
     document.getElementById("dialogueBox").style.display = "none";
 }

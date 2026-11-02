@@ -121,6 +121,8 @@ canvas.addEventListener("contextmenu", (event) => {
 })
 
 canvas.addEventListener("click", (event) => {
+    if (gamePaused === true) return;
+
     const rect = canvas.getBoundingClientRect();
     const mouseX = event.clientX - rect.left;
     const mouseY = event.clientY - rect.top;
@@ -140,6 +142,8 @@ canvas.addEventListener("click", (event) => {
 let hupg = null;
 
 canvas.addEventListener("mousemove", (event) => {
+    if (gamePaused === true) return;
+
     const rect = canvas.getBoundingClientRect();
     const mouseX = event.clientX - rect.left;
     const mouseY = event.clientY - rect.top;
@@ -166,7 +170,7 @@ canvas.addEventListener("mousedown", (event) => {
 });
 
 window.addEventListener("mousemove", (event) => {
-    if (!isDragging) return;
+    if (!isDragging || gamePaused === true) return;
 
     let dx = event.clientX - dragStartX;
     let dy = event.clientY - dragStartY;

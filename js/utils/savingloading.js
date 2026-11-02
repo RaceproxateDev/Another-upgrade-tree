@@ -1,6 +1,8 @@
 var player = getPlayerData();
 var template = getPlayerData();
 
+let gamePaused = false
+
 const settingsInfo = {
     autoSaving: true,
     savingInterval: 10000,
@@ -147,6 +149,13 @@ function importData() {
 function update() {
     updateDialogues();
 
+    document.getElementById("pointsDisplayTxt").textContent = `Points: ${format(player.points)} (+${format(CURRENCIES.points.calcMult())}/s)`;
+
+    document.getElementById("levelsDisplayTxt").style.display = (TREE_UPGS[6].isMax()) ? "block" : "none";
+    document.getElementById("levelsDisplayTxt").textContent = `Level: ${format(player.level)} (XP: ${format(player.XP)}/${format(CURRENCIES.level.calcMaxLevelXPReq())}) [${format(CURRENCIES.level.calcLevelPointBoost())}x Points]`
+
+    if (gamePaused === true) return;
+
     player.points = player.points.add(CURRENCIES.points.calcMult().mul(0.1));
     player.XP = player.XP.add(CURRENCIES.XP.calcMult().mul(0.1))
 
@@ -154,11 +163,6 @@ function update() {
         player.XP = new OmegaNum(0)
         player.level = player.level.add(CURRENCIES.level.calcBulk())
     }
-
-    document.getElementById("pointsDisplayTxt").textContent = `Points: ${format(player.points)} (+${format(CURRENCIES.points.calcMult())}/s)`;
-
-    document.getElementById("levelsDisplayTxt").style.display = (TREE_UPGS[6].isMax()) ? "block" : "none";
-    document.getElementById("levelsDisplayTxt").textContent = `Level: ${format(player.level)} (XP: ${format(player.XP)}/${format(CURRENCIES.level.calcMaxLevelXPReq())}) [${format(CURRENCIES.level.calcLevelPointBoost())}x Points]`
 }
 
 window.addEventListener("load", () => {
