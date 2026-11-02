@@ -50,7 +50,6 @@ function drawTreeUpgs(location) {
 }
 
 function drawBranches(location) {
-    ctx.strokeStyle = "white";
     ctx.lineWidth = 5;
 
     for (let x in location) {
@@ -62,6 +61,8 @@ function drawBranches(location) {
             let t = location[b];
 
             if (!t || !t.unlocked()) continue;
+
+            ctx.strokeStyle = upg.style.branchcolor || "white";
 
             ctx.beginPath()
             ctx.moveTo(upg.x, upg.y)
@@ -75,7 +76,7 @@ function resizeCanvas() {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
 
-    drawTreeUpgs(POINT_TREE_UPGS);
+    drawTreeUpgs(TREE_UPGS);
 };
 
 function getClickedUpgrade(location, mouseX, mouseY) {
@@ -100,12 +101,31 @@ function clickUpg(location, id) {
     }
 }
 
+canvas.addEventListener("contextmenu", (event) => {
+    event.preventDefault();
+
+    const rect = canvas.getBoundingClientRect();
+    const mouseX = event.clientX - rect.left;
+    const mouseY = event.clientY - rect.top;
+
+    let c = getClickedUpgrade(TREE_UPGS, mouseX - camx, mouseY - camy);
+
+    if (c !== null) {
+        TREE_UPGS[c].buy();
+        drawTreeUpgs(TREE_UPGS);
+
+        if (selectedupg === c) {
+            openUpgradeInfo(TREE_UPGS, selectedupg);
+        }
+    }
+})
+
 canvas.addEventListener("click", (event) => {
     const rect = canvas.getBoundingClientRect();
     const mouseX = event.clientX - rect.left;
     const mouseY = event.clientY - rect.top;
 
-    let c = getClickedUpgrade(POINT_TREE_UPGS, mouseX - camx, mouseY - camy);
+    let c = getClickedUpgrade(TREE_UPGS, mouseX - camx, mouseY - camy);
 
     if (didDrag) {
         didDrag = false;
@@ -113,7 +133,7 @@ canvas.addEventListener("click", (event) => {
     }
 
     if (c !== null) {
-        clickUpg(POINT_TREE_UPGS, c);
+        clickUpg(TREE_UPGS, c);
     }
 });
 
@@ -125,10 +145,10 @@ canvas.addEventListener("mousemove", (event) => {
     const mouseY = event.clientY - rect.top;
 
     let prevHupg = hupg;
-    hupg = getClickedUpgrade(POINT_TREE_UPGS, mouseX - camx, mouseY - camy);
+    hupg = getClickedUpgrade(TREE_UPGS, mouseX - camx, mouseY - camy);
 
     if (hupg !== prevHupg) {
-        drawTreeUpgs(POINT_TREE_UPGS);
+        drawTreeUpgs(TREE_UPGS);
     }
 });
 
@@ -143,8 +163,6 @@ canvas.addEventListener("mousedown", (event) => {
 
     startCamX = camx;
     startCamY = camy;
-
-    canvas.style.cursor = "grabbing";
 });
 
 window.addEventListener("mousemove", (event) => {
@@ -155,12 +173,13 @@ window.addEventListener("mousemove", (event) => {
 
     if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
         didDrag = true;
+        canvas.style.cursor = "grabbing";
     }
 
     camx = startCamX + dx;
     camy = startCamY + dy;
 
-    drawTreeUpgs(POINT_TREE_UPGS);
+    drawTreeUpgs(TREE_UPGS);
 })
 
 window.addEventListener("mouseup", (event) => {
@@ -172,9 +191,9 @@ function openUpgradeInfo(loc, id) {
     const panel = document.getElementById("infoPanel");
     panel.style.display = "flex";
 
-    let lvl = new OmegaNum(player.pointTreeUpgrades[id] || 0);
+    let lvl = new OmegaNum(player.TreeUpgrades[id] || 0);
     document.getElementById("infoPanelTitle").innerText = loc[id].title + ` [${format(lvl)}/${format(loc[id].max)}]`;
-    document.getElementById("infoPanelDesc").innerText = loc[id].desc;
+    document.getElementById("infoPanelDesc").innerText = loc[id].desc();
     document.getElementById("infoPanelCost").innerText = (loc[id].isMax()) ? "Maxed" : `Cost: ${format(loc[id].getCost())} ${loc[id].curr}`;
 
     const buyButton = document.getElementById("infoPanelBtn");
@@ -186,11 +205,11 @@ function openUpgradeInfo(loc, id) {
 
 function buyUpg() {
     if (selectedupg !== null) {
-        let upg = POINT_TREE_UPGS[selectedupg];
+        let upg = TREE_UPGS[selectedupg];
         upg.buy();
 
-        openUpgradeInfo(POINT_TREE_UPGS, selectedupg);
-        drawTreeUpgs(POINT_TREE_UPGS);
+        openUpgradeInfo(TREE_UPGS, selectedupg);
+        drawTreeUpgs(TREE_UPGS);
     }
 }
 
@@ -201,7 +220,12 @@ function closeUpgradeInfo() {
 }
 
 function autoUpdate() {
-    drawTreeUpgs(POINT_TREE_UPGS);
+    drawTreeUpgs(TREE_UPGS);
+
+    if (selectedupg !== null) {
+        openUpgradeInfo(POINT_TREE_UPGS, selectedupg);
+    }
+
     requestAnimationFrame(autoUpdate);
 }
 

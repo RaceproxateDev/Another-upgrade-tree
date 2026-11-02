@@ -22,11 +22,41 @@ const DIALOGUES = {
             txt: "Well, see you later",
             next: null,
         }
+    },
+
+    2: {
+        trigger() { return TREE_UPGS[6].isMax() && player.dialogues_triggered[2] === false },
+
+        1: {
+            name: "???",
+            txt: "this is getting boring already...",
+            next: 2,
+        },
+        2: {
+            name: "???",
+            txt: "what if we add... Levels?",
+            next: 3,
+        },
+        3: {
+            name: "???",
+            txt: "for now, they're useful for boosting point gain and adds variety to the game",
+            next: 4,
+        },
+        4: {
+            name: "???",
+            txt: "let's keep that for now, see you later.",
+            next: null,
+        }
     }
 }
 
 let current = null
 let cline = null
+let cid = null
+
+let isChat = false
+let charindx = 0
+let typingInterval = null
 
 function startDialogue(dialogueId) {
     let d = DIALOGUES[dialogueId];
@@ -37,6 +67,7 @@ function startDialogue(dialogueId) {
 
     current = d;
     cline = 1;
+    cid = dialogueId;
 
     document.getElementById("dialogueBox").style.display = "block";
 
@@ -47,15 +78,40 @@ function showDialogLine() {
     let line = current[cline];
 
     document.getElementById("DialogueName").textContent = line.name
-    document.getElementById("DialogueTxt").textContent = line.txt
+
+    let alltxt = document.getElementById("DialogueTxt")
+    alltxt.textContent = ""
+
+    charindx = 0
+    isChat = true
+
+    clearInterval(typingInterval)
+
+    typingInterval = setInterval(() => {
+        alltxt.textContent += line.txt[charindx]
+        charindx++
+
+        if (charindx >= line.txt.length) {
+            clearInterval(typingInterval)
+            isChat = false
+        }
+    }, 100)
 }
 
 function nextDialogLine() {
     let line = current[cline]
 
     if (line.next === null) {
-        player.dialogues_triggered[current] = true;
+        player.dialogues_triggered[cid] = true;
         endDialogue(); 
+        return;
+    }
+
+    if (isChat) {
+        clearInterval(typingInterval)
+        document.getElementById("DialogueTxt").textContent = current[cline].txt;
+
+        isChat = false;
         return;
     }
 
@@ -66,6 +122,10 @@ function nextDialogLine() {
 function endDialogue() {
     current = null;
     cline = null;
+    cid = null;
+
+    clearInterval(typingInterval);
+    isChat = false;
 
     document.getElementById("dialogueBox").style.display = "none";
 }

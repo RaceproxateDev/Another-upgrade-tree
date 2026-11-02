@@ -11,9 +11,10 @@
         <div class="col">
             <div class="ui row">
                 <h3 class="ui currencyContainer" id="pointsDisplayTxt">Points: 0 (+0/s)</h3>
+                <h3 class="ui currencyContainer" id="levelsDisplayTxt" style="border-color: blue; background-color: darkblue; color: steelblue;">Level: 0 (XP: 0/10) [1.00x Points]</h3>
             </div>
             <div class="ui row">
-                <button class="ui tab">Settings</button>
+                <button class="ui tab" onclick="showContent('SettingsContent')">Settings</button>
             </div>
         </div>
 
@@ -32,6 +33,13 @@
             <h3 style="border: 3px solid white; margin: 0; height: 60%;" id="DialogueTxt">Dialogue</h3>
             <button style="border-radius: 0px; border: 3px solid white; width: 100%;" onclick="nextDialogLine()">Next</button>
         </div>
+
+        <div class="ui content" id="SettingsContent" style="background-color: gray; border: 5px solid white;">
+            <button style="position: absolute; width: 50px; margin-left: 453px; margin-top: 5px;" onclick="showContent('')">X</button>
+            <h3>Settings</h3>
+            <button style="border: 3px solid darkred; background-color: red; border-radius: 10px;" onclick="resetGame()">Reset Data</button>
+            <button style="border: 3px solid darkgreen; background-color: lime; border-radius: 10px;" onclick="saveGame()">Save</button>
+        </div>
     </body>
 
     <script src="js/utils/OmegaNum.js"></script>
@@ -42,6 +50,8 @@
     <script src="js/Modules/dialogues.js"></script>
 
     <script src="js/utils/savingloading.js"></script>
+
+    <script src="js/utils/display.js"></script>
 
     <script src="js/utils/canvas.js"></script>
 </html>
