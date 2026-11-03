@@ -19,6 +19,11 @@ function getPlayerData() {
 
         level: new OmegaNum(0),
         XP: new OmegaNum(0),
+
+        prestige: {
+            points: new OmegaNum(0),
+            didPrestige: false,
+        }
     }
     for (let x in DIALOGUES) s.dialogues_triggered[x] = false;
     for (let x in TREE_UPGS) s.TreeUpgrades[x] = new OmegaNum(0)
@@ -153,6 +158,12 @@ function update() {
 
     document.getElementById("levelsDisplayTxt").style.display = (TREE_UPGS[6].isMax()) ? "block" : "none";
     document.getElementById("levelsDisplayTxt").textContent = `Level: ${format(player.level)} (XP: ${format(player.XP)}/${format(CURRENCIES.level.calcMaxLevelXPReq())}) [${format(CURRENCIES.level.calcLevelPointBoost())}x Points]`
+
+    document.getElementById("PrestigeTab").style.display = (TREE_UPGS[8].isMax() || player.prestige.didPrestige === true) ? "block" : "none"
+    document.getElementById("prestigeDisplayTxt").style.display = (player.prestige.didPrestige === true) ? 'block' : 'none'
+    document.getElementById("prestigeDisplayTxt").textContent = `Prestige Points: ${format(player.prestige.points)} (+${(player.points.gte(1e6) && player.level.gte(6)) ? format(CURRENCIES.prestigePoints.calcGain()) : "0.00"})`
+    
+    document.getElementById("PrestigePointGainTxt").textContent = (player.points.gte(1e6) && player.level.gte(6)) ? `You will gain +${format(CURRENCIES.prestigePoints.calcGain())} Prestige Points on reset` : "You need 1,000,000 Points and level 6 atleast";
 
     if (gamePaused === true) return;
 

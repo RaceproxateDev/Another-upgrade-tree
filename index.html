@@ -12,9 +12,11 @@
             <div class="ui row">
                 <h3 class="ui currencyContainer" id="pointsDisplayTxt">Points: 0 (+0/s)</h3>
                 <h3 class="ui currencyContainer" id="levelsDisplayTxt" style="border-color: blue; background-color: darkblue; color: steelblue;">Level: 0 (XP: 0/10) [1.00x Points]</h3>
+                <h3 class="ui currencyContainer" id="prestigeDisplayTxt" style="border-color: cyan; background-color: darkcyan; color: cyan;">Prestige Points: 0 (+0)</h3>
             </div>
             <div class="ui row">
                 <button class="ui tab" onclick="showContent('SettingsContent')">Settings</button>
+                <button class="ui tab" id="PrestigeTab" onclick="showContent('PrestigeContent')" style="border-color: cyan; background-color: darkcyan;">Prestige</button>
             </div>
         </div>
 
@@ -39,6 +41,17 @@
             <h3>Settings</h3>
             <button style="border: 3px solid darkred; background-color: red; border-radius: 10px;" onclick="resetGame()">Reset Data</button>
             <button style="border: 3px solid darkgreen; background-color: lime; border-radius: 10px;" onclick="saveGame()">Save</button>
+            <h3>Information</h3>
+            <p>left click an upgrade to show it's info panel.</p>
+            <p>right click an upgrade to buy max it.</p>
+        </div>
+        <div class="ui content" id="PrestigeContent" style="background-color: darkcyan; border: 5px solid cyan;">
+            <button style="position: absolute; width: 50px; margin-left: 453px; margin-top: 5px; border-color: cyan; background-color: darkcyan;" onclick="showContent('')">X</button>
+            <h1 style="color: cyan;">Prestige</h1>
+            <p style="color: cyan;">Reset your points and levels, and their upgrades, in return you get Prestige Points</p>
+            <h2 id="PrestigePointGainTxt" style="color: cyan;">You will gain +0 Prestige Points on reset</h2>
+
+            <button class="ui resetBtn" style="border-color: cyan; color: cyan; background-color: rgb(22, 52, 52);" onclick="RESETS.prestige.reset(false)">Prestige</button>
         </div>
     </body>
 
@@ -47,6 +60,7 @@
 
     <script src="js/Modules/currencies.js"></script>
     <script src="js/Modules/tree_upgrades.js"></script>
+    <script src="js/Modules/resets.js"></script>
     <script src="js/Modules/dialogues.js"></script>
 
     <script src="js/utils/savingloading.js"></script>

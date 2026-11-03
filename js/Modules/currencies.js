@@ -4,10 +4,12 @@ const CURRENCIES = {
             let mult = new OmegaNum(0);
             if (TREE_UPGS[1].isMax()) mult = mult.add(TREE_UPGS[1].effect());
             if (TREE_UPGS[2].isMax()) mult = mult.times(TREE_UPGS[2].effect());
-            mult = mult.times(TREE_UPGS[3].effect())
+            if (player.TreeUpgrades[3].gt(0)) mult = mult.times(TREE_UPGS[3].effect())
             if (TREE_UPGS[4].isMax()) mult = mult.times(TREE_UPGS[4].effect());
             if (TREE_UPGS[5].isMax()) mult = mult.times(TREE_UPGS[5].effect());
-            mult = mult.times(CURRENCIES.level.calcLevelPointBoost())
+            if (player.level.gt(0)) mult = mult.times(CURRENCIES.level.calcLevelPointBoost())
+            if (TREE_UPGS['lvl3'].isMax()) mult = mult.times(TREE_UPGS['lvl3'].effect())
+            if (TREE_UPGS['P1'].isMax()) mult = mult.times(TREE_UPGS['P1'].effect())
 
             return mult;
         }
@@ -34,10 +36,26 @@ const CURRENCIES = {
         calcMult() {
             let mult = new OmegaNum(0);
             if (TREE_UPGS[6].isMax()) mult = mult.add(1)
-            if (TREE_UPGS['lvl1'].isMax()) mult = mult.times(2)
-            if (TREE_UPGS['lvl2'].isMax()) mult = mult.times(3)
+            if (TREE_UPGS['lvl1'].isMax()) mult = mult.times(TREE_UPGS['lvl1'].effect())
+            if (TREE_UPGS['lvl2'].isMax()) mult = mult.times(TREE_UPGS['lvl2'].effect())
+            if (TREE_UPGS[7].isMax()) mult = mult.times(TREE_UPGS[7].effect())
 
             return mult
         }
+    },
+
+    prestigePoints: {
+        calcMult() {
+            let mult = new OmegaNum(1)
+
+            return mult;
+        },
+
+        calcGain() {
+            let exp1 = new OmegaNum(0.8)
+            let exp2 = new OmegaNum(0.85)
+
+            return player.points.div(1e6).pow(exp1).add(player.level.div(6).pow(exp2)).times(this.calcMult())
+        },
     }
 }

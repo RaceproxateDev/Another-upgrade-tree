@@ -111,7 +111,7 @@ canvas.addEventListener("contextmenu", (event) => {
     let c = getClickedUpgrade(TREE_UPGS, mouseX - camx, mouseY - camy);
 
     if (c !== null) {
-        TREE_UPGS[c].buy();
+        TREE_UPGS[c].buyMax();
         drawTreeUpgs(TREE_UPGS);
 
         if (selectedupg === c) {
@@ -227,7 +227,7 @@ function autoUpdate() {
     drawTreeUpgs(TREE_UPGS);
 
     if (selectedupg !== null) {
-        openUpgradeInfo(POINT_TREE_UPGS, selectedupg);
+        openUpgradeInfo(TREE_UPGS, selectedupg);
     }
 
     requestAnimationFrame(autoUpdate);

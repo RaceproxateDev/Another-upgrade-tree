@@ -47,6 +47,36 @@ const DIALOGUES = {
             txt: "let's keep that for now, see you later.",
             next: null,
         }
+    },
+
+    3: {
+        trigger() { return TREE_UPGS[8].isMax() && player.dialogues_triggered[3] === false },
+
+        1: {
+            name: "???",
+            txt: "damn, this is also getting boring...",
+            next: 2,
+        },
+        2: {
+            name: "???",
+            txt: "if we want to reach true infinity, we must sacrifice for power...",
+            next: 3,
+        },
+        3: {
+            name: "???",
+            txt: "what if we add a reset layer, you know, you reset for a currency and you can buy more things to get power and repeat...",
+            next: 4,
+        },
+        4: {
+            name: "???",
+            txt: "well, repeating the same of resetting and rebuying is also boring, so i will add more upgrades in the main tree...",
+            next: 5,
+        },
+        5: {
+            name: "???",
+            txt: "and... that's it for now, see you later...",
+            next: null,
+        }
     }
 }
 
