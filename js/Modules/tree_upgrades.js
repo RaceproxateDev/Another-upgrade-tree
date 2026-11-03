@@ -252,7 +252,10 @@ const TREE_UPGS = {
         branches: [6],
 
         effect() {
-            return new OmegaNum(1).add(OmegaNum.log10(player.points).pow(0.5));
+            let exp = new OmegaNum(0.5)
+            if (TREE_UPGS['P4'].isMax()) exp = exp.add(0.15)
+
+            return new OmegaNum(1).add(OmegaNum.log10(player.points).pow(exp));
         },
 
         unlocked() { return TREE_UPGS[2].isMax(); },
@@ -385,7 +388,7 @@ const TREE_UPGS = {
         },
 
         buyMax() {
-            while (player.points.gte(this.getCost()) && new OmegaNum(player.TreeUpgrades['lvl1'] || 0).lt(this.max)) {
+            while (player.level.gte(this.getCost()) && new OmegaNum(player.TreeUpgrades['lvl1'] || 0).lt(this.max)) {
                 this.buy();
             }
         },
@@ -441,7 +444,7 @@ const TREE_UPGS = {
         },
 
         buyMax() {
-            while (player.points.gte(this.getCost()) && new OmegaNum(player.TreeUpgrades['lvl2'] || 0).lt(this.max)) {
+            while (player.level.gte(this.getCost()) && new OmegaNum(player.TreeUpgrades['lvl2'] || 0).lt(this.max)) {
                 this.buy();
             }
         },
@@ -554,7 +557,7 @@ const TREE_UPGS = {
         },
 
         buyMax() {
-            while (player.points.gte(this.getCost()) && new OmegaNum(player.TreeUpgrades['lvl3'] || 0).lt(this.max)) {
+            while (player.level.gte(this.getCost()) && new OmegaNum(player.TreeUpgrades['lvl3'] || 0).lt(this.max)) {
                 this.buy();
             }
         },
@@ -568,10 +571,10 @@ const TREE_UPGS = {
 
     8: {
         title: "New things...",
-        desc() { return `Unlock a new thing` },
+        desc() { return `Unlock a new thing <p style="color: red;">[PERMANENT]</p>` },
         number: "8",
         curr: "Points",
-        type: "Points",
+        type: "Points[P]",
         size: 50,
 
         x: 650,
@@ -668,13 +671,184 @@ const TREE_UPGS = {
         },
 
         buyMax() {
-            while (player.points.gte(this.getCost()) && new OmegaNum(player.TreeUpgrades['P1'] || 0).lt(this.max)) {
+            while (player.prestige.points.gte(this.getCost()) && new OmegaNum(player.TreeUpgrades['P1'] || 0).lt(this.max)) {
                 this.buy();
             }
         },
 
         isMax() { 
             let lvl = new OmegaNum(player.TreeUpgrades['P1'] || 0);
+
+            return lvl.gte(this.max); 
+        }
+    },
+
+    'P2': {
+        title: "XP Booster",
+        desc() { return `Might as well boost XP, duplicate your XP gain` },
+        number: "P2",
+        curr: "Prestige Points",
+        type: "Prestige",
+        size: 65,
+
+        x: 650,
+        y: 1000,
+
+        cost: new OmegaNum(4),
+        scale: new OmegaNum(1),
+        max: new OmegaNum(1),
+
+        style: {
+            backgroundColor: "darkcyan",
+            border: "cyan",
+            color: "cyan",
+            branchcolor: "cyan",
+        },
+
+        branches: ['P1'],
+
+        effect() {
+            return new OmegaNum(2);
+        },
+
+        unlocked() { return TREE_UPGS['P1'].isMax() },
+
+        getCost() {
+            return this.cost.mul(this.scale.pow(player.TreeUpgrades['P2']));
+        },
+
+        buy() {
+            let cost = this.getCost();
+            let level = new OmegaNum(player.TreeUpgrades['P2'] || 0);
+
+            if (player.prestige.points.gte(cost) && level.lt(this.max)) {
+                player.prestige.points = player.prestige.points.sub(cost);
+                player.TreeUpgrades['P2'] = level.add(1);
+            }
+        },
+
+        buyMax() {
+            while (player.prestige.points.gte(this.getCost()) && new OmegaNum(player.TreeUpgrades['P2'] || 0).lt(this.max)) {
+                this.buy();
+            }
+        },
+
+        isMax() { 
+            let lvl = new OmegaNum(player.TreeUpgrades['P2'] || 0);
+
+            return lvl.gte(this.max); 
+        }
+    },
+
+    'P3': {
+        title: "Prestiged Points",
+        desc() { return `Another buyable, Increases your Point gain by 100%` },
+        number: "P3",
+        curr: "Prestige Points",
+        type: "Prestige",
+        size: 65,
+
+        x: 700,
+        y: 1150,
+
+        cost: new OmegaNum(1),
+        scale: new OmegaNum(1.5),
+        max: new OmegaNum(100),
+
+        style: {
+            backgroundColor: "darkcyan",
+            border: "cyan",
+            color: "cyan",
+            branchcolor: "cyan",
+        },
+
+        branches: ['P2'],
+
+        effect() {
+            return player.TreeUpgrades['P3'].add(1)
+        },
+
+        unlocked() { return TREE_UPGS['P2'].isMax() },
+
+        getCost() {
+            return this.cost.mul(this.scale.pow(player.TreeUpgrades['P3']));
+        },
+
+        buy() {
+            let cost = this.getCost();
+            let level = new OmegaNum(player.TreeUpgrades['P3'] || 0);
+
+            if (player.prestige.points.gte(cost) && level.lt(this.max)) {
+                player.prestige.points = player.prestige.points.sub(cost);
+                player.TreeUpgrades['P3'] = level.add(1);
+            }
+        },
+
+        buyMax() {
+            while (player.prestige.points.gte(this.getCost()) && new OmegaNum(player.TreeUpgrades['P3'] || 0).lt(this.max)) {
+                this.buy();
+            }
+        },
+
+        isMax() { 
+            let lvl = new OmegaNum(player.TreeUpgrades['P3'] || 0);
+
+            return lvl.gte(this.max); 
+        }
+    },
+
+    'P4': {
+        title: "Upgrading Upgrades",
+        desc() { return `Improve 5's formula` },
+        number: "P4",
+        curr: "Prestige Points",
+        type: "Prestige",
+        size: 65,
+
+        x: 600,
+        y: 1150,
+
+        cost: new OmegaNum(10),
+        scale: new OmegaNum(1),
+        max: new OmegaNum(1),
+
+        style: {
+            backgroundColor: "darkcyan",
+            border: "cyan",
+            color: "cyan",
+            branchcolor: "cyan",
+        },
+
+        branches: ['P2'],
+
+        effect() {
+            return new OmegaNum(1);
+        },
+
+        unlocked() { return TREE_UPGS['P2'].isMax() },
+
+        getCost() {
+            return this.cost.mul(this.scale.pow(player.TreeUpgrades['P4']));
+        },
+
+        buy() {
+            let cost = this.getCost();
+            let level = new OmegaNum(player.TreeUpgrades['P4'] || 0);
+
+            if (player.prestige.points.gte(cost) && level.lt(this.max)) {
+                player.prestige.points = player.prestige.points.sub(cost);
+                player.TreeUpgrades['P4'] = level.add(1);
+            }
+        },
+
+        buyMax() {
+            while (player.prestige.points.gte(this.getCost()) && new OmegaNum(player.TreeUpgrades['P4'] || 0).lt(this.max)) {
+                this.buy();
+            }
+        },
+
+        isMax() { 
+            let lvl = new OmegaNum(player.TreeUpgrades['P4'] || 0);
 
             return lvl.gte(this.max); 
         }

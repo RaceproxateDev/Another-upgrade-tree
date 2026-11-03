@@ -10,6 +10,7 @@ const CURRENCIES = {
             if (player.level.gt(0)) mult = mult.times(CURRENCIES.level.calcLevelPointBoost())
             if (TREE_UPGS['lvl3'].isMax()) mult = mult.times(TREE_UPGS['lvl3'].effect())
             if (TREE_UPGS['P1'].isMax()) mult = mult.times(TREE_UPGS['P1'].effect())
+            if (player.TreeUpgrades['P3'].gt(0)) mult = mult.times(TREE_UPGS['P3'].effect())
 
             return mult;
         }
@@ -39,6 +40,7 @@ const CURRENCIES = {
             if (TREE_UPGS['lvl1'].isMax()) mult = mult.times(TREE_UPGS['lvl1'].effect())
             if (TREE_UPGS['lvl2'].isMax()) mult = mult.times(TREE_UPGS['lvl2'].effect())
             if (TREE_UPGS[7].isMax()) mult = mult.times(TREE_UPGS[7].effect())
+            if (TREE_UPGS['P2'].isMax()) mult = mult.times(TREE_UPGS['P2'].effect())
 
             return mult
         }

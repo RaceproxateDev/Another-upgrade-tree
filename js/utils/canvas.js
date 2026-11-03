@@ -197,7 +197,7 @@ function openUpgradeInfo(loc, id) {
 
     let lvl = new OmegaNum(player.TreeUpgrades[id] || 0);
     document.getElementById("infoPanelTitle").innerText = loc[id].title + ` [${format(lvl)}/${format(loc[id].max)}]`;
-    document.getElementById("infoPanelDesc").innerText = loc[id].desc();
+    document.getElementById("infoPanelDesc").innerHTML = loc[id].desc();
     document.getElementById("infoPanelCost").innerText = (loc[id].isMax()) ? "Maxed" : `Cost: ${format(loc[id].getCost())} ${loc[id].curr}`;
 
     const buyButton = document.getElementById("infoPanelBtn");
