@@ -14,7 +14,7 @@ const DIALOGUES = {
         },
         3: {
             name: "???",
-            txt: "If this feels too much, don't worry, i'm here to help you",
+            txt: "If this feels too much, don't worry, I'm here to help you",
             next: 4,
         },
         4: {
@@ -69,12 +69,57 @@ const DIALOGUES = {
         },
         4: {
             name: "???",
-            txt: "well, repeating the same of resetting and rebuying is also boring, so i will add more upgrades in the main tree...",
+            txt: "well, repeating the same of resetting and rebuying is also boring, so I will add more upgrades in the main tree...",
             next: 5,
         },
         5: {
             name: "???",
             txt: "and... that's it for now, see you later...",
+            next: null,
+        }
+    },
+
+    4: {
+        trigger() { return TREE_UPGS['P6'].isMax() && player.dialogues_triggered[4] === false },
+
+        1: {
+            name: "???",
+            txt: "Oh! You progressed a lot, well... Doesn't buying upgrades feel repetitive?",
+            next: 2,
+        },
+        2: {
+            name: "???",
+            txt: "Hmmm... I know what to do... Automation!",
+            next: 3,
+        },
+        3: {
+            name: "???",
+            txt: "I will add Automation upgrades in the tree and you spend currencies, reach levels... to unlock them.",
+            next: 4,
+        },
+        4: {
+            name: "???",
+            txt: "It will automate Point and Level upgrades for now, see you later.",
+            next: 5,
+        },
+        5: {
+            name: "????",
+            txt: "Oh, he is doing it again...",
+            next: 6,
+        },
+        6: {
+            name: "????",
+            txt: "He's using you to test if you can reach the supposed 'True Infinity', I tried to tell him that this was not possible...",
+            next: 7,
+        },
+        7: {
+            name: "????",
+            txt: "He never listens me. I think he want's you trapped here for eternity...",
+            next: 8,
+        },
+        8: {
+            name: "????",
+            txt: "I wouldn't trust him if I were you...",
             next: null,
         }
     }

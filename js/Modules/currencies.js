@@ -11,6 +11,7 @@ const CURRENCIES = {
             if (TREE_UPGS['lvl3'].isMax()) mult = mult.times(TREE_UPGS['lvl3'].effect())
             if (TREE_UPGS['P1'].isMax()) mult = mult.times(TREE_UPGS['P1'].effect())
             if (player.TreeUpgrades['P3'].gt(0)) mult = mult.times(TREE_UPGS['P3'].effect())
+            if (TREE_UPGS['P5'].isMax()) mult = mult.times(TREE_UPGS['P5'].effect())
 
             return mult;
         }
