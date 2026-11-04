@@ -114,7 +114,7 @@ const DIALOGUES = {
         },
         7: {
             name: "????",
-            txt: "He never listens me. I think he want's you trapped here for eternity...",
+            txt: "He never listens me. I think he wants you trapped here for eternity...",
             next: 8,
         },
         8: {

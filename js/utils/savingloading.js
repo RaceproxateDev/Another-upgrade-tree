@@ -16,6 +16,7 @@ function getPlayerData() {
 
         points: new OmegaNum(0),
         TreeUpgrades: {},
+        Automation: {},
 
         level: new OmegaNum(0),
         XP: new OmegaNum(0),
@@ -27,6 +28,7 @@ function getPlayerData() {
     }
     for (let x in DIALOGUES) s.dialogues_triggered[x] = false;
     for (let x in TREE_UPGS) s.TreeUpgrades[x] = new OmegaNum(0)
+    for (let x in AUTOMATION) s.Automation[x] = true;
 
     return s;
 }

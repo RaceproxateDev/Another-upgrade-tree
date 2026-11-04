@@ -968,4 +968,62 @@ const TREE_UPGS = {
             return lvl.gte(this.max); 
         }
     },
+
+    
+    'Au1': {
+        title: "Point Automator",
+        desc() { return `Automate Point Upgrades.` },
+        number: "Au1",
+        curr: "Points",
+        type: "AutomationP",
+        size: 50,
+
+        x: 850,
+        y: 1250,
+
+        cost: new OmegaNum(1e8),
+        scale: new OmegaNum(1),
+        max: new OmegaNum(1),
+
+        style: {
+            backgroundColor: "darkred",
+            border: "red",
+            color: "red",
+            branchcolor: "red",
+        },
+
+        branches: [],
+
+        effect() {
+            return new OmegaNum(1);
+        },
+
+        unlocked() { return TREE_UPGS['P6'].isMax() },
+
+        getCost() {
+            return this.cost.mul(this.scale.pow(player.TreeUpgrades['Au1']));
+        },
+
+        buy() {
+            let cost = this.getCost();
+            let level = new OmegaNum(player.TreeUpgrades['Au1'] || 0);
+
+            if (player.points.gte(cost) && level.lt(this.max)) {
+                player.points = player.points.sub(cost);
+                player.TreeUpgrades['Au1'] = level.add(1);
+            }
+        },
+
+        buyMax() {
+            while (player.points.gte(this.getCost()) && new OmegaNum(player.TreeUpgrades['Au1'] || 0).lt(this.max)) {
+                this.buy();
+            }
+        },
+
+        isMax() { 
+            let lvl = new OmegaNum(player.TreeUpgrades['Au1'] || 0);
+
+            return lvl.gte(this.max); 
+        }
+    },
 }
