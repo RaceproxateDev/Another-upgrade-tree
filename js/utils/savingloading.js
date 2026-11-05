@@ -167,6 +167,9 @@ function update() {
     
     document.getElementById("PrestigePointGainTxt").textContent = (player.points.gte(1e6) && player.level.gte(6)) ? `You will gain +${format(CURRENCIES.prestigePoints.calcGain())} Prestige Points on reset` : "You need 1,000,000 Points and level 6 atleast";
 
+    document.getElementById("AutobuyPointUpgsBtn").style.display = (AUTOMATION['PointUpgAutobuy'].unlocked()) ? 'block' : 'none'
+    document.getElementById("AutobuyPointUpgsBtn").innerHTML = (player.Automation['PointUpgAutobuy'] === true) ? 'Autobuy Point Upgrades: ON' : 'Autobuy Point Upgrades: OFF' 
+
     if (gamePaused === true) return;
 
     player.points = player.points.add(CURRENCIES.points.calcMult().mul(0.1));
@@ -175,6 +178,10 @@ function update() {
     if (player.XP.gte(CURRENCIES.level.calcMaxLevelXPReq())) {
         player.XP = new OmegaNum(0)
         player.level = player.level.add(CURRENCIES.level.calcBulk())
+    }
+
+    for (let x in AUTOMATION) {
+        AUTOMATION[x].automate();
     }
 }
 

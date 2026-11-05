@@ -122,6 +122,26 @@ const DIALOGUES = {
             txt: "I wouldn't trust him if I were you...",
             next: null,
         }
+    },
+
+    5: {
+        trigger() { return player.points.gte(1e9) && player.dialogues_triggered[5] === false },
+
+        1: {
+            name: "???",
+            txt: "Interesting, you reached 1e9 Points, with those upgrades it's fast and I think it's also unbalanced.",
+            next: 2,
+        },
+        2: {
+            name: "???",
+            txt: "For now I will add softcaps, just a small reduction, nothing more.",
+            next: 3,
+        },
+        3: {
+            name: "???",
+            txt: "That's it for now, I will also put softcaps on other currencies.",
+            next: null,
+        }
     }
 }
 

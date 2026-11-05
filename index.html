@@ -36,7 +36,7 @@
             <button style="border-radius: 0px; border: 3px solid white; width: 100%;" onclick="nextDialogLine()">Next</button>
         </div>
 
-        <div class="ui content" id="SettingsContent" style="background-color: gray; border: 5px solid white;">
+        <div class="ui content" id="SettingsContent" style="background-color: gray; border: 5px solid white; overflow-x: auto;">
             <button style="position: absolute; width: 50px; margin-left: 453px; margin-top: 5px;" onclick="showContent('')">X</button>
             <h3>Settings</h3>
             <button style="border: 3px solid darkred; background-color: red; border-radius: 10px;" onclick="resetGame()">Reset Data</button>
@@ -44,6 +44,10 @@
             <h3>Information</h3>
             <p>left click an upgrade to show it's info panel.</p>
             <p>right click an upgrade to buy max it.</p>
+            <h3>Automation</h3>
+            <div class="row">
+                <button style="width: 200px; transform: scale(0.95);" id="AutobuyPointUpgsBtn" onclick="AUTOMATION['PointUpgAutobuy'].onoff()">Autobuy Point Upgrades: ON</button>
+            </div>
         </div>
         <div class="ui content" id="PrestigeContent" style="background-color: darkcyan; border: 5px solid cyan;">
             <button style="position: absolute; width: 50px; margin-left: 453px; margin-top: 5px; border-color: cyan; background-color: darkcyan;" onclick="showContent('')">X</button>
@@ -63,6 +67,7 @@
     <script src="js/Modules/resets.js"></script>
     <script src="js/Modules/dialogues.js"></script>
     <script src="js/Modules/automation.js"></script> 
+    <script src="js/Modules/softcaps.js"></script>
 
     <script src="js/utils/savingloading.js"></script>
 

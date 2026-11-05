@@ -12,6 +12,10 @@ const CURRENCIES = {
             if (TREE_UPGS['P1'].isMax()) mult = mult.times(TREE_UPGS['P1'].effect())
             if (player.TreeUpgrades['P3'].gt(0)) mult = mult.times(TREE_UPGS['P3'].effect())
             if (TREE_UPGS['P5'].isMax()) mult = mult.times(TREE_UPGS['P5'].effect())
+            if (TREE_UPGS[9].isMax()) mult = mult.pow(TREE_UPGS[9].effect())
+            
+            
+            mult = mult.pow(SOFTCAPS['Points'].effect())
 
             return mult;
         }
@@ -42,6 +46,7 @@ const CURRENCIES = {
             if (TREE_UPGS['lvl2'].isMax()) mult = mult.times(TREE_UPGS['lvl2'].effect())
             if (TREE_UPGS[7].isMax()) mult = mult.times(TREE_UPGS[7].effect())
             if (TREE_UPGS['P2'].isMax()) mult = mult.times(TREE_UPGS['P2'].effect())
+            if (TREE_UPGS['P7'].isMax()) mult = mult.times(TREE_UPGS['P7'].effect())
 
             return mult
         }
@@ -50,6 +55,8 @@ const CURRENCIES = {
     prestigePoints: {
         calcMult() {
             let mult = new OmegaNum(1)
+            mult = mult.pow(SOFTCAPS['Prestige'].effect())
+            if (TREE_UPGS['P8'].isMax()) mult = mult.times(TREE_UPGS['P8'].effect())
 
             return mult;
         },

@@ -4,7 +4,8 @@ const AUTOMATION = {
 
         automate() {
             for (let x in TREE_UPGS) {
-                if (TREE_UPGS[x].type === "Points" && player.Automation['PointUpgAutobuy'] === true) {
+                if (TREE_UPGS[x].type === "Points" && this.unlocked() && player.Automation['PointUpgAutobuy'] === true) {
+                    if (!TREE_UPGS[x].unlocked()) continue;
                     TREE_UPGS[x].buyMax();
                 }
             }
