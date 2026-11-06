@@ -32,6 +32,8 @@ const CURRENCIES = {
             let base = new OmegaNum(10)
             let scale = new OmegaNum(2)
 
+            scale = scale.pow(SOFTCAPS['Levels'].effect())
+
             return base.times(scale.pow(player.level))
         },
 
@@ -47,6 +49,8 @@ const CURRENCIES = {
             if (TREE_UPGS[7].isMax()) mult = mult.times(TREE_UPGS[7].effect())
             if (TREE_UPGS['P2'].isMax()) mult = mult.times(TREE_UPGS['P2'].effect())
             if (TREE_UPGS['P7'].isMax()) mult = mult.times(TREE_UPGS['P7'].effect())
+            if (TREE_UPGS[10].isMax()) mult = mult.times(TREE_UPGS[10].effect())
+            if (TREE_UPGS['P10'].isMax()) mult = mult.times(TREE_UPGS['P10'].effect())
 
             return mult
         }
@@ -57,6 +61,7 @@ const CURRENCIES = {
             let mult = new OmegaNum(1)
             mult = mult.pow(SOFTCAPS['Prestige'].effect())
             if (TREE_UPGS['P8'].isMax()) mult = mult.times(TREE_UPGS['P8'].effect())
+            if (TREE_UPGS[11].isMax()) mult = mult.times(TREE_UPGS[11].effect())
 
             return mult;
         },

@@ -169,6 +169,12 @@ function update() {
 
     document.getElementById("AutobuyPointUpgsBtn").style.display = (AUTOMATION['PointUpgAutobuy'].unlocked()) ? 'block' : 'none'
     document.getElementById("AutobuyPointUpgsBtn").innerHTML = (player.Automation['PointUpgAutobuy'] === true) ? 'Autobuy Point Upgrades: ON' : 'Autobuy Point Upgrades: OFF' 
+    document.getElementById("PointSoftcapTxt").style.display = (player.points.gte(1e9)) ? 'block' : 'none'
+    document.getElementById("PointSoftcapTxt").innerHTML = `Points: ^${format(SOFTCAPS['Points'].effect())} gain`
+    document.getElementById("PrestigePointSoftcapTxt").style.display = (player.prestige.points.gte(1000)) ? 'block' : 'none'
+    document.getElementById("PrestigePointSoftcapTxt").innerHTML = `Prestige Points: ^${format(SOFTCAPS['Prestige'].effect())} gain`
+    document.getElementById("LevelSoftcapTxt").style.display = (player.level.gte(25)) ? 'block' : 'none'
+    document.getElementById("LevelSoftcapTxt").innerHTML = `Level: ^${format(SOFTCAPS['Levels'].effect())} req.`
 
     if (gamePaused === true) return;
 
