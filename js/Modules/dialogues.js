@@ -89,7 +89,7 @@ const DIALOGUES = {
         },
         2: {
             name: "???",
-            txt: "Hmmm... I know what to do... Automation!",
+            txt: "Uhh... I know what to do... Automation!",
             next: 3,
         },
         3: {
@@ -140,6 +140,81 @@ const DIALOGUES = {
         3: {
             name: "???",
             txt: "That's it for now, I will also put softcaps on other currencies.",
+            next: null,
+        }
+    },
+
+    6: {
+        trigger() { return TREE_UPGS['lvl4'].isMax() && player.dialogues_triggered[6] === false },
+
+        1: {
+            name: "???",
+            txt: "I think it's time... for the next reset layer.",
+            next: 2,
+        },
+        2: {
+            name: "???",
+            txt: "Well... you reached level 25 and you progressed a lot.",
+            next: 3,
+        },
+        3: {
+            name: "???",
+            txt: "This next reset layer will be called... 'Upgrade'",
+            next: 4,
+        },
+        4: {
+            name: "???",
+            txt: "Or more specifically 'Upgrade your tree'",
+            next: 5,
+        },
+        5: {
+            name: "???",
+            txt: "This reset won't be like you reset for a currency, it'll be more like a reset count, you reset and it gives you a reward... like milestones.",
+            next: 6,
+        },
+        6: {
+            name: "???",
+            txt: "I implemented it, well, this is for now, see you later...",
+            next: 7,
+        },
+        7: {
+            name: "????",
+            txt: "He added what? softcaps? see what I meant when I said that you will be trapped for eternity?",
+            next: 8,
+        },
+        8: {
+            name: "????",
+            txt: "This is unfair to me, oh and my name? well u can call me user01",
+            next: 9,
+        },
+        9: {
+            name: "user01",
+            txt: "I will try to help you with that new reset layer that he made... I will add boosts that weaken his softcap thing, I hope he doesn't see me",
+            next: 10,
+        },
+        10: {
+            name: "user01",
+            txt: "Also, you know what? I know what will happen next, he will add 'that upgrade'",
+            next: 11,
+        },
+        11: {
+            name: "user01",
+            txt: "what's that 'upgrade' you may ask? well... It's part of this game's core and that upgrade activates it",
+            next: 12,
+        },
+        12: {
+            name: "user01",
+            txt: "The core will give him powers and it will be a complete chaos...",
+            next: 13,
+        },
+        13: {
+            name: "user01",
+            txt: "After he gets all the power... he will betray you, just don't activate it",
+            next: 14,
+        },
+        14: {
+            name: "user01",
+            txt: "That's it for now, goodbye",
             next: null,
         }
     }

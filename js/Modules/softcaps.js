@@ -12,6 +12,9 @@ const SOFTCAPS = {
     'Levels': {
         effect() {
             let p = new OmegaNum(0.05)
+
+            if (UPG_TREE_MILESTONES[2].isCompleted()) p = p.sub(0.01);
+
             let r = new OmegaNum(1).times(player.level.pow(p))
 
             if (player.level.gte(25)) return r;

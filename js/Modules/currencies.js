@@ -13,6 +13,7 @@ const CURRENCIES = {
             if (player.TreeUpgrades['P3'].gt(0)) mult = mult.times(TREE_UPGS['P3'].effect())
             if (TREE_UPGS['P5'].isMax()) mult = mult.times(TREE_UPGS['P5'].effect())
             if (TREE_UPGS[9].isMax()) mult = mult.pow(TREE_UPGS[9].effect())
+            if (UPG_TREE_MILESTONES[1].isCompleted()) mult = mult.times(5)
             
             
             mult = mult.pow(SOFTCAPS['Points'].effect())
@@ -51,6 +52,11 @@ const CURRENCIES = {
             if (TREE_UPGS['P7'].isMax()) mult = mult.times(TREE_UPGS['P7'].effect())
             if (TREE_UPGS[10].isMax()) mult = mult.times(TREE_UPGS[10].effect())
             if (TREE_UPGS['P10'].isMax()) mult = mult.times(TREE_UPGS['P10'].effect())
+            if (UPG_TREE_MILESTONES[1].isCompleted()) mult = mult.pow(1.5)
+            if (UPG_TREE_MILESTONES[2].isCompleted()) mult = mult.times(10)
+            if (UPG_TREE_MILESTONES[3].isCompleted()) mult = mult.times(UPG_TREE_MILESTONES[3].effect())
+            mult = mult.times(TREE_UPGS['PB1'].effect())
+            if (UPG_TREE_MILESTONES[4].isCompleted()) mult = mult.times(25)
 
             return mult
         }
@@ -62,6 +68,7 @@ const CURRENCIES = {
             mult = mult.pow(SOFTCAPS['Prestige'].effect())
             if (TREE_UPGS['P8'].isMax()) mult = mult.times(TREE_UPGS['P8'].effect())
             if (TREE_UPGS[11].isMax()) mult = mult.times(TREE_UPGS[11].effect())
+            if (UPG_TREE_MILESTONES[2].isCompleted()) mult = mult.times(2)
 
             return mult;
         },
@@ -72,5 +79,20 @@ const CURRENCIES = {
 
             return player.points.div(1e6).pow(exp1).add(player.level.div(6).pow(exp2)).times(this.calcMult())
         },
-    }
+    },
+
+    upgrades_tree: {
+        calcReq() {
+            let scale = new OmegaNum(5)
+            let b = new OmegaNum(25)
+
+            return b.add(scale.times(player.tree_upgrader.upgrades))
+        },
+
+        calcBulk() {
+            let b = new OmegaNum(1)
+
+            return b;
+        }
+    } 
 }

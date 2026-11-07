@@ -17,6 +17,7 @@
             <div class="ui row">
                 <button class="ui tab" onclick="showContent('SettingsContent')">Settings</button>
                 <button class="ui tab" id="PrestigeTab" onclick="showContent('PrestigeContent')" style="border-color: cyan; background-color: darkcyan;">Prestige</button>
+                <button class="ui tab" id="UpgradeTreeTab" onclick="showContent('UpgradeTreeContent')" style="border-color: lime; background-color: green; width: auto;">Upgrade your Tree</button>
             </div>
         </div>
 
@@ -38,7 +39,7 @@
 
         <div class="ui content" id="SettingsContent" style="background-color: gray; border: 5px solid white; overflow-x: auto;">
             <button style="position: absolute; width: 50px; margin-left: 453px; margin-top: 5px;" onclick="showContent('')">X</button>
-            <h3>Settings</h3>
+            <h1>Settings</h1>
             <button style="border: 3px solid darkred; background-color: red; border-radius: 10px;" onclick="resetGame()">Reset Data</button>
             <button style="border: 3px solid darkgreen; background-color: lime; border-radius: 10px;" onclick="saveGame()">Save</button>
             <h3>Information</h3>
@@ -61,6 +62,34 @@
 
             <button class="ui resetBtn" style="border-color: cyan; color: cyan; background-color: rgb(22, 52, 52);" onclick="RESETS.prestige.reset(false)">Prestige</button>
         </div>
+        <div class="ui content" id="UpgradeTreeContent" style="background-color: green; border: 5px solid lime; overflow: hidden auto;">
+            <button style="position: absolute; width: 50px; margin-left: 453px; margin-top: 5px; border-color: lime; background-color: green;" onclick="showContent('')">X</button>
+            <h1 style="color: lime;">Upgrade your tree</h1>
+            <p style="color: lime;">Resets all Points, Level and Prestige Content, also resets Automation</p>
+            <h2 id="UpgradeTreeReqTxt" style="color: lime;">You need level 25</h2>
+
+            <button class="ui resetBtn" style="border-color: lime; color: lime; background-color: darkgreen;" onclick="RESETS.upgrade.reset(false)">Upgrade</button>
+
+            <h1 style="color: lime;" id="UpgradeTreeDisplayTxt">Upgrade Milestones [0 Upgrades]</h1>
+            <div style="border: 3px solid lime; width: 800px; height: 400px; margin-left: auto; margin-right: auto; overflow: hidden auto;">
+                <div class="milestone" id="UpgradeTreeMilestone1">
+                    <h3>1 Upgrade</h3>
+                    <p id="UpgradeTreeMilestone1desc">First Milestone! And I don't know what to put here, but here's a 5x Points and ^1.5 your XP gain</p>
+                </div>
+                <div class="milestone" id="UpgradeTreeMilestone2">
+                    <h3>2 Upgrades</h3>
+                    <p id="UpgradeTreeMilestone2desc">Shhhh! It's me, user01, This milestone weakens the level's requirement softcap, also I will give you a gift: 2x Prestige Points! Oh and 10x XP</p>
+                </div>
+                <div class="milestone" id="UpgradeTreeMilestone3">
+                    <h3>3 Upgrades</h3>
+                    <p id="UpgradeTreeMilestone3desc">Getting levels must be tiring but don't worry, now levels boost XP gain. <br><br> Currenty: 1x XP <br><br> Also unlock a Prestige buyable!</p>
+                </div>
+                <div class="milestone" id="UpgradeTreeMilestone4">
+                    <h3>4 Upgrades</h3>
+                    <p id="UpgradeTreeMilestone4desc">It's coming soon, boost your XP Gain by 25x</p>
+                </div>
+            </div>
+        </div>
     </body>
 
     <script src="js/utils/OmegaNum.js"></script>
@@ -72,6 +101,7 @@
     <script src="js/Modules/dialogues.js"></script>
     <script src="js/Modules/automation.js"></script> 
     <script src="js/Modules/softcaps.js"></script>
+    <script src="js/Modules/Milestones.js"></script>
 
     <script src="js/utils/savingloading.js"></script>
 

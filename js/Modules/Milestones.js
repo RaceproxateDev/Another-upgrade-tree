@@ -1,0 +1,121 @@
+const UPG_TREE_MILESTONES = {
+    1: {
+        style: {
+            color: "darkgreen",
+        },
+
+        html: "UpgradeTreeMilestone1",
+        htmldesc: "UpgradeTreeMilestone1desc",
+
+        requires() { return player.tree_upgrader.upgrades.gte(1) && player.tree_upgrader.Milestones[1] === false },
+        isCompleted() { return player.tree_upgrader.Milestones[1] === true },
+
+        isUnlocked() { return UPG_TREE_MILESTONES[1].isCompleted() },
+
+        desc() { return `First Milestone! And I don't know what to put here, but here's a 5x Points and ^1.5 your XP gain` },
+
+        complete() {
+            if (this.requires() && !this.isCompleted()) {
+                player.tree_upgrader.Milestones[1] = true;
+            }
+
+            document.getElementById(this.html).style.backgroundColor = (this.isCompleted()) ? this.style.color : 'gray'
+            document.getElementById(this.html).style.display = (this.isUnlocked()) ? 'block' : 'none'
+
+            if (this.isCompleted()) document.getElementById(this.htmldesc).innerHTML = this.desc();
+        }
+    },
+
+    2: {
+        style: {
+            color: "darkgreen",
+        },
+
+        html: "UpgradeTreeMilestone2",
+        htmldesc: "UpgradeTreeMilestone2desc",
+
+        requires() { return player.tree_upgrader.upgrades.gte(2) && player.tree_upgrader.Milestones[2] === false },
+        isCompleted() { return player.tree_upgrader.Milestones[2] === true },
+
+        isUnlocked() { return UPG_TREE_MILESTONES[1].isCompleted() },
+
+        desc() { return `Shhhh! It's me, user01, This milestone weakens the level's requirement softcap, also I will give you a gift: 2x Prestige Points! Oh and 10x XP` },
+
+        complete() {
+            if (this.requires() && !this.isCompleted()) {
+                player.tree_upgrader.Milestones[2] = true;
+            }
+
+            document.getElementById(this.html).style.backgroundColor = (this.isCompleted()) ? this.style.color : 'gray'
+            document.getElementById(this.html).style.display = (this.isUnlocked()) ? 'block' : 'none'
+
+            if (this.isCompleted()) document.getElementById(this.htmldesc).innerHTML = this.desc();
+        }
+    },
+
+    3: {
+        style: {
+            color: "darkgreen",
+        },
+
+        html: "UpgradeTreeMilestone3",
+        htmldesc: "UpgradeTreeMilestone3desc",
+
+        requires() { return player.tree_upgrader.upgrades.gte(3) && player.tree_upgrader.Milestones[3] === false },
+        isCompleted() { return player.tree_upgrader.Milestones[3] === true },
+
+        isUnlocked() { return UPG_TREE_MILESTONES[2].isCompleted() },
+
+        desc() { return `Getting levels must be tiring but don't worry, now levels boost XP gain. <br><br> Currenty: ${format(this.effect())}x XP <br><br> Also unlock a Prestige buyable!` },
+
+        complete() {
+            if (this.requires() && !this.isCompleted()) {
+                player.tree_upgrader.Milestones[3] = true;
+            }
+
+            document.getElementById(this.html).style.backgroundColor = (this.isCompleted()) ? this.style.color : 'gray'
+            document.getElementById(this.html).style.display = (this.isUnlocked()) ? 'block' : 'none'
+
+            if (this.isCompleted()) document.getElementById(this.htmldesc).innerHTML = this.desc();
+        },
+
+        effect() {
+            let exp = new OmegaNum(0.6)
+
+            return new OmegaNum(1).add(player.level.pow(exp));
+        },
+    },
+
+    4: {
+        style: {
+            color: "darkgreen",
+        },
+
+        html: "UpgradeTreeMilestone4",
+        htmldesc: "UpgradeTreeMilestone4desc",
+
+        requires() { return player.tree_upgrader.upgrades.gte(4) && player.tree_upgrader.Milestones[4] === false },
+        isCompleted() { return player.tree_upgrader.Milestones[4] === true },
+
+        isUnlocked() { return UPG_TREE_MILESTONES[3].isCompleted() },
+
+        desc() { return `It's coming soon, boost your XP Gain by 25x` },
+
+        complete() {
+            if (this.requires() && !this.isCompleted()) {
+                player.tree_upgrader.Milestones[4] = true;
+            }
+
+            document.getElementById(this.html).style.backgroundColor = (this.isCompleted()) ? this.style.color : 'gray'
+            document.getElementById(this.html).style.display = (this.isUnlocked()) ? 'block' : 'none'
+
+            if (this.isCompleted()) document.getElementById(this.htmldesc).innerHTML = this.desc();
+        },
+    }
+}
+
+function completeMilestones(loc) {
+    for (let x in loc) {
+        loc[x].complete()
+    }
+}

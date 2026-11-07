@@ -24,11 +24,20 @@ function getPlayerData() {
         prestige: {
             points: new OmegaNum(0),
             didPrestige: false,
+        },
+
+        tree_upgrader: {
+            upgrades: new OmegaNum(0),
+            didUpgrade: false,
+
+            Milestones: {},
         }
     }
+
     for (let x in DIALOGUES) s.dialogues_triggered[x] = false;
     for (let x in TREE_UPGS) s.TreeUpgrades[x] = new OmegaNum(0)
     for (let x in AUTOMATION) s.Automation[x] = true;
+    for (let x in UPG_TREE_MILESTONES) s.tree_upgrader.Milestones[x] = false;
 
     return s;
 }
@@ -176,6 +185,11 @@ function update() {
     document.getElementById("LevelSoftcapTxt").style.display = (player.level.gte(25)) ? 'block' : 'none'
     document.getElementById("LevelSoftcapTxt").innerHTML = `Level: ^${format(SOFTCAPS['Levels'].effect())} req.`
 
+    document.getElementById("UpgradeTreeTab").style.display = (TREE_UPGS['lvl4'].isMax() || player.tree_upgrader.didUpgrade === true) ? 'block' : 'none'
+    document.getElementById("UpgradeTreeReqTxt").innerHTML = `You need level ${format(CURRENCIES.upgrades_tree.calcReq())}`
+    document.getElementById("UpgradeTreeDisplayTxt").innerHTML = `Upgrade Milestones [${format(player.tree_upgrader.upgrades)} Upgrades]`
+
+
     if (gamePaused === true) return;
 
     player.points = player.points.add(CURRENCIES.points.calcMult().mul(0.1));
@@ -189,6 +203,8 @@ function update() {
     for (let x in AUTOMATION) {
         AUTOMATION[x].automate();
     }
+
+    completeMilestones(UPG_TREE_MILESTONES);
 }
 
 window.addEventListener("load", () => {
