@@ -14,6 +14,7 @@ const CURRENCIES = {
             if (TREE_UPGS['P5'].isMax()) mult = mult.times(TREE_UPGS['P5'].effect())
             if (TREE_UPGS[9].isMax()) mult = mult.pow(TREE_UPGS[9].effect())
             if (UPG_TREE_MILESTONES[1].isCompleted()) mult = mult.times(5)
+            if (UPG_TREE_MILESTONES[5].isCompleted()) mult = mult.times(3)
             
             
             mult = mult.pow(SOFTCAPS['Points'].effect())

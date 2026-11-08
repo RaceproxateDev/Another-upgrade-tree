@@ -81,6 +81,7 @@ const UPG_TREE_MILESTONES = {
 
         effect() {
             let exp = new OmegaNum(0.6)
+            if (UPG_TREE_MILESTONES[4].isCompleted()) exp = exp.add(0.15)
 
             return new OmegaNum(1).add(player.level.pow(exp));
         },
@@ -99,11 +100,38 @@ const UPG_TREE_MILESTONES = {
 
         isUnlocked() { return UPG_TREE_MILESTONES[3].isCompleted() },
 
-        desc() { return `It's coming soon, boost your XP Gain by 25x` },
+        desc() { return `It's coming soon, boost your XP Gain by 25x and improve slightly Upgrade Milestone #3's boost` },
 
         complete() {
             if (this.requires() && !this.isCompleted()) {
                 player.tree_upgrader.Milestones[4] = true;
+            }
+
+            document.getElementById(this.html).style.backgroundColor = (this.isCompleted()) ? this.style.color : 'gray'
+            document.getElementById(this.html).style.display = (this.isUnlocked()) ? 'block' : 'none'
+
+            if (this.isCompleted()) document.getElementById(this.htmldesc).innerHTML = this.desc();
+        },
+    },
+
+    5: {
+        style: {
+            color: "darkgreen",
+        },
+
+        html: "UpgradeTreeMilestone5",
+        htmldesc: "UpgradeTreeMilestone5desc",
+
+        requires() { return player.tree_upgrader.upgrades.gte(5) && player.tree_upgrader.Milestones[5] === false },
+        isCompleted() { return player.tree_upgrader.Milestones[5] === true },
+
+        isUnlocked() { return UPG_TREE_MILESTONES[4].isCompleted() },
+
+        desc() { return `It's me again! user01, this softcap is very unfair so weaken the level's requirement softcap again, and also another gift: 3x Points!` },
+
+        complete() {
+            if (this.requires() && !this.isCompleted()) {
+                player.tree_upgrader.Milestones[5] = true;
             }
 
             document.getElementById(this.html).style.backgroundColor = (this.isCompleted()) ? this.style.color : 'gray'
