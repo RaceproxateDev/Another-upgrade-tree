@@ -217,6 +217,46 @@ const DIALOGUES = {
             txt: "That's it for now, goodbye",
             next: null,
         }
+    },
+
+    7: {
+        trigger() { return UPG_TREE_MILESTONES[6].isCompleted() && player.dialogues_triggered[7] === false },
+
+        1: {
+            name: "???",
+            txt: "It was fun? well whatever, we can't rely on implementing more and more milestones.",
+            next: 2,
+        },
+        2: {
+            name: "???",
+            txt: "Uhhh... Milestones were fun and great, same as buying tree upgrades, so... what if we combine both?",
+            next: 3,
+        },
+        3: {
+            name: "???",
+            txt: "this time I've got an idea for the name: 'Energy', what a great name...",
+            next: 4,
+        },
+        4: {
+            name: "???",
+            txt: "Also while you were doing the upgrade resets, I thought of 1 thing: 'Challenges', a very fun way to make the game harder and achieve goals, then get rewards for it!",
+            next: 5,
+        },
+        5: {
+            name: "???",
+            txt: "that's a very cool idea but that will be unlocked with an energy milestone.",
+            next: 6,
+        },
+        6: {
+            name: "???",
+            txt: "and last but not least, we've got energy upgrades, these will have very great boosts!",
+            next: 7,
+        },
+        7: {
+            name: "???",
+            txt: "well, for now, that's all... see you later.",
+            next: null,
+        }
     }
 }
 

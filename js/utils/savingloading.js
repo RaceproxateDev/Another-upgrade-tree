@@ -31,6 +31,14 @@ function getPlayerData() {
             didUpgrade: false,
 
             Milestones: {},
+        },
+
+        Energy: {
+            energy: new OmegaNum(0),
+            didEnergy: false,
+
+            Milestones: {},
+            Challenges: {},
         }
     }
 
@@ -189,6 +197,7 @@ function update() {
     document.getElementById("UpgradeTreeReqTxt").innerHTML = `You need level ${format(CURRENCIES.upgrades_tree.calcReq())}`
     document.getElementById("UpgradeTreeDisplayTxt").innerHTML = `Upgrade Milestones [${format(player.tree_upgrader.upgrades)} Upgrades]`
 
+    document.getElementById("EnergyResetTab").style.display = (UPG_TREE_MILESTONES[6].isCompleted() || player.Energy.didEnergy === true) ? 'block' : 'none'
 
     if (gamePaused === true) return;
 

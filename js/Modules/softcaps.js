@@ -14,7 +14,7 @@ const SOFTCAPS = {
             let p = new OmegaNum(0.05)
 
             if (UPG_TREE_MILESTONES[2].isCompleted()) p = p.sub(0.01);
-            if (UPG_TREE_MILESTONES[5].isCompleted()) p = p.sub(0.015);
+            if (UPG_TREE_MILESTONES[5].isCompleted()) p = p.sub(0.02);
 
             let r = new OmegaNum(1).times(player.level.pow(p))
 

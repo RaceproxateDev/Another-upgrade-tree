@@ -18,6 +18,7 @@
                 <button class="ui tab" onclick="showContent('SettingsContent')">Settings</button>
                 <button class="ui tab" id="PrestigeTab" onclick="showContent('PrestigeContent')" style="border-color: cyan; background-color: darkcyan;">Prestige</button>
                 <button class="ui tab" id="UpgradeTreeTab" onclick="showContent('UpgradeTreeContent')" style="border-color: lime; background-color: green; width: auto;">Upgrade your Tree</button>
+                <button class="ui tab" id="EnergyResetTab" onclick="showContent('EnergyContent')" style="color: yellow; background-color: darkolivegreen; border-color: yellow;">Energy</button>
             </div>
         </div>
 
@@ -90,9 +91,18 @@
                 </div>
                 <div class="milestone" id="UpgradeTreeMilestone5">
                     <h3>5 Upgrades</h3>
-                    <p id="UpgradeTreeMilestone5desc">It's me again! user01, this softcap is very unfair so weaken the level's requirement softcap again, and also another gift: 3x Points!</p>
+                    <p id="UpgradeTreeMilestone5desc">It's me again! user01, this softcap is very unfair so weaken the level's requirement softcap again, and also another gift: 3x Points and strengthen the Upgrade Milestone #3's boost!</p>
+                </div>
+                <div class="milestone" id="UpgradeTreeMilestone6">
+                    <h3>6 Upgrades</h3>
+                    <p id="UpgradeTreeMilestone6desc">I think it's time for unlocking a new thing! Unlock a new reset layer</p>
                 </div>
             </div>
+        </div>
+
+        <div class="ui content" id="EnergyContent" style="background-color: darkolivegreen; border: 5px solid yellow; overflow: hidden auto;">
+            <button style="position: absolute; width: 50px; margin-left: 453px; margin-top: 5px; border-color: yellow; background-color: darkolivegreen;" onclick="showContent('')">X</button>
+            <h1 style="color: yellow;">Energy</h1>
         </div>
     </body>
 

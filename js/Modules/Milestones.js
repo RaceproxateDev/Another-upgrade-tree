@@ -82,6 +82,7 @@ const UPG_TREE_MILESTONES = {
         effect() {
             let exp = new OmegaNum(0.6)
             if (UPG_TREE_MILESTONES[4].isCompleted()) exp = exp.add(0.15)
+            if (UPG_TREE_MILESTONES[5].isCompleted()) exp = exp.add(0.25)
 
             return new OmegaNum(1).add(player.level.pow(exp));
         },
@@ -127,11 +128,38 @@ const UPG_TREE_MILESTONES = {
 
         isUnlocked() { return UPG_TREE_MILESTONES[4].isCompleted() },
 
-        desc() { return `It's me again! user01, this softcap is very unfair so weaken the level's requirement softcap again, and also another gift: 3x Points!` },
+        desc() { return `It's me again! user01, this softcap is very unfair so weaken the level's requirement softcap again, and also another gift: 3x Points and strengthen the Upgrade Milestone #3's boost!` },
 
         complete() {
             if (this.requires() && !this.isCompleted()) {
                 player.tree_upgrader.Milestones[5] = true;
+            }
+
+            document.getElementById(this.html).style.backgroundColor = (this.isCompleted()) ? this.style.color : 'gray'
+            document.getElementById(this.html).style.display = (this.isUnlocked()) ? 'block' : 'none'
+
+            if (this.isCompleted()) document.getElementById(this.htmldesc).innerHTML = this.desc();
+        },
+    },
+
+    6: {
+        style: {
+            color: "darkgreen",
+        },
+
+        html: "UpgradeTreeMilestone6",
+        htmldesc: "UpgradeTreeMilestone6desc",
+
+        requires() { return player.tree_upgrader.upgrades.gte(6) && player.tree_upgrader.Milestones[6] === false },
+        isCompleted() { return player.tree_upgrader.Milestones[6] === true },
+
+        isUnlocked() { return UPG_TREE_MILESTONES[5].isCompleted() },
+
+        desc() { return `I think it's time for unlocking a new thing! Unlock a new reset layer` },
+
+        complete() {
+            if (this.requires() && !this.isCompleted()) {
+                player.tree_upgrader.Milestones[6] = true;
             }
 
             document.getElementById(this.html).style.backgroundColor = (this.isCompleted()) ? this.style.color : 'gray'
