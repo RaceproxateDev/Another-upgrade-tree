@@ -35,6 +35,7 @@ function getPlayerData() {
 
         Energy: {
             energy: new OmegaNum(0),
+            total: new OmegaNum(0),
             didEnergy: false,
 
             Milestones: {},
@@ -46,6 +47,7 @@ function getPlayerData() {
     for (let x in TREE_UPGS) s.TreeUpgrades[x] = new OmegaNum(0)
     for (let x in AUTOMATION) s.Automation[x] = true;
     for (let x in UPG_TREE_MILESTONES) s.tree_upgrader.Milestones[x] = false;
+    for (let x in ENERGY_MILESTONES) s.Energy.Milestones[x] = false;
 
     return s;
 }
@@ -198,6 +200,10 @@ function update() {
     document.getElementById("UpgradeTreeDisplayTxt").innerHTML = `Upgrade Milestones [${format(player.tree_upgrader.upgrades)} Upgrades]`
 
     document.getElementById("EnergyResetTab").style.display = (UPG_TREE_MILESTONES[6].isCompleted() || player.Energy.didEnergy === true) ? 'block' : 'none'
+    document.getElementById("EnergyGainTxt").innerHTML = !(player.prestige.points.gte(1e10) && player.level.gte(50)) ? 'You need atleast 1e10 Prestige Points and level 50' : `You will gain +${format(CURRENCIES.energy.calcGain())} Energy on reset`
+    document.getElementById("energyDisplayTxt").style.display = (player.Energy.didEnergy === true) ? 'block' : 'none'
+    document.getElementById("energyDisplayTxt").innerHTML = `Energy: ${format(player.Energy.energy)} (+${format(CURRENCIES.energy.calcGain())})`
+    document.getElementById("totalEnergyDisplayTxt").innerHTML = `Energy Milestones [${format(player.Energy.total)} Total Energy]`
 
     if (gamePaused === true) return;
 
@@ -214,6 +220,7 @@ function update() {
     }
 
     completeMilestones(UPG_TREE_MILESTONES);
+    completeMilestones(ENERGY_MILESTONES);
 }
 
 window.addEventListener("load", () => {

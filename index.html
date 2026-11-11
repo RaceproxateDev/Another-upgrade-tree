@@ -13,6 +13,7 @@
                 <h3 class="ui currencyContainer" id="pointsDisplayTxt">Points: 0 (+0/s)</h3>
                 <h3 class="ui currencyContainer" id="levelsDisplayTxt" style="border-color: blue; background-color: darkblue; color: steelblue;">Level: 0 (XP: 0/10) [1.00x Points]</h3>
                 <h3 class="ui currencyContainer" id="prestigeDisplayTxt" style="border-color: cyan; background-color: darkcyan; color: cyan;">Prestige Points: 0 (+0)</h3>
+                <h3 class="ui currencyContainer" id="energyDisplayTxt" style="border-color: yellow; background-color: darkolivegreen; color: yellow;">Energy: 0 (+0)</h3>
             </div>
             <div class="ui row">
                 <button class="ui tab" onclick="showContent('SettingsContent')">Settings</button>
@@ -103,6 +104,17 @@
         <div class="ui content" id="EnergyContent" style="background-color: darkolivegreen; border: 5px solid yellow; overflow: hidden auto;">
             <button style="position: absolute; width: 50px; margin-left: 453px; margin-top: 5px; border-color: yellow; background-color: darkolivegreen;" onclick="showContent('')">X</button>
             <h1 style="color: yellow;">Energy</h1>
+            <p style="color: yellow;">Resets EVERYTHING before this, including the tree upgrader.</p>
+            <h3 style="color: yellow;" id="EnergyGainTxt">You will gain +0 Energy on reset</h3>
+            <button class="ui resetBtn" style="color: yellow; background-color: darkgreen; border-color: yellow;" onclick="RESETS.energy.reset(false)">Energy</button>
+
+            <h2 style="color: yellow;" id="totalEnergyDisplayTxt">Energy Milestones [0 Total Energy]</h2>
+            <div style="border: 3px solid yellow; width: 800px; height: 400px; margin-left: auto; margin-right: auto; overflow: hidden auto;">
+                <div class="milestone" id="EnergyMilestone1">
+                    <h3>1 Total Energy</h3>
+                    <p id="EnergyMilestone1desc">First Energy Milestone, It's pretty good because it gives you 10x Points and 8x XP, also 3x Prestige Points, also unlock Energy upgrades.</p>
+                </div>
+            </div>
         </div>
     </body>
 

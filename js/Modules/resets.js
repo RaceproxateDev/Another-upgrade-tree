@@ -40,5 +40,24 @@ const RESETS = {
                 RESETS.prestige.reset(true);
             }
         }
+    },
+
+    energy: {
+        reset(force) {
+            if (force || (player.prestige.points.gte(1e10) && player.level.gte(50))) {
+                if (!force) {
+                    player.Energy.energy = player.Energy.energy.add(CURRENCIES.energy.calcGain())
+                    player.Energy.total = player.Energy.total.add(CURRENCIES.energy.calcGain())
+                    if (player.Energy.didEnergy === false) player.Energy.didEnergy = true;
+                }
+
+                player.tree_upgrader.upgrades = new OmegaNum(0)
+                for (let x in UPG_TREE_MILESTONES) {
+                    player.tree_upgrader.Milestones[x] = false;
+                }
+
+                RESETS.upgrade.reset(true);
+            }
+        }
     }
 }

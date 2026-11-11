@@ -10,7 +10,7 @@ const UPG_TREE_MILESTONES = {
         requires() { return player.tree_upgrader.upgrades.gte(1) && player.tree_upgrader.Milestones[1] === false },
         isCompleted() { return player.tree_upgrader.Milestones[1] === true },
 
-        isUnlocked() { return UPG_TREE_MILESTONES[1].isCompleted() },
+        isUnlocked() { return true },
 
         desc() { return `First Milestone! And I don't know what to put here, but here's a 5x Points and ^1.5 your XP gain` },
 
@@ -160,6 +160,35 @@ const UPG_TREE_MILESTONES = {
         complete() {
             if (this.requires() && !this.isCompleted()) {
                 player.tree_upgrader.Milestones[6] = true;
+            }
+
+            document.getElementById(this.html).style.backgroundColor = (this.isCompleted()) ? this.style.color : 'gray'
+            document.getElementById(this.html).style.display = (this.isUnlocked()) ? 'block' : 'none'
+
+            if (this.isCompleted()) document.getElementById(this.htmldesc).innerHTML = this.desc();
+        },
+    }
+}
+
+const ENERGY_MILESTONES = {
+    1: {
+        style: {
+            color: "rgb(143, 143, 2)",
+        },
+
+        html: "EnergyMilestone1",
+        htmldesc: "EnergyMilestone1desc",
+
+        requires() { return player.Energy.total.gte(1) && player.Energy.Milestones[1] === false },
+        isCompleted() { return player.Energy.Milestones[1] === true },
+
+        isUnlocked() { return true },
+
+        desc() { return `First Energy Milestone, It's pretty good because it gives you 10x Points and 8x XP, also 3x Prestige Points, also unlock Energy upgrades.` },
+
+        complete() {
+            if (this.requires() && !this.isCompleted()) {
+                player.Energy.Milestones[1] = true;
             }
 
             document.getElementById(this.html).style.backgroundColor = (this.isCompleted()) ? this.style.color : 'gray'

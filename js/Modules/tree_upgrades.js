@@ -346,7 +346,7 @@ const TREE_UPGS = {
 
     'lvl1': {
         title: "A level upgrade?",
-        desc() { return `Double your XP gain \n\n NOTE: level upgrades does not subtract levels` },
+        desc() { return `Double your XP gain <br><br> NOTE: level upgrades does not subtract levels` },
         number: "L1",
         curr: "Levels",
         type: "Level",
@@ -1539,6 +1539,63 @@ const TREE_UPGS = {
 
         isMax() { 
             let lvl = new OmegaNum(player.TreeUpgrades['PB1'] || 0);
+
+            return lvl.gte(this.max); 
+        }
+    },
+
+    'EN1': {
+        title: "Greather Boost",
+        desc() { return `First energy upgrade, boost your point gain ^1.15.` },
+        number: "EN1",
+        curr: "Energy",
+        type: "Energy",
+        size: 65,
+
+        x: 600,
+        y: 1750,
+
+        cost: new OmegaNum(1),
+        scale: new OmegaNum(1),
+        max: new OmegaNum(1),
+
+        style: {
+            backgroundColor: "darkolivegreen",
+            border: "yellow",
+            color: "yellow",
+            branchcolor: "yellow",
+        },
+
+        branches: [],
+
+        effect() {
+            return new OmegaNum(1.15)
+        },
+
+        unlocked() { return ENERGY_MILESTONES[1].isCompleted() },
+
+        getCost() {
+            return this.cost.mul(this.scale.pow(player.TreeUpgrades['EN1']));
+        },
+
+        buy() {
+            let cost = this.getCost();
+            let level = new OmegaNum(player.TreeUpgrades['EN1'] || 0);
+
+            if (player.Energy.energy.gte(cost) && level.lt(this.max)) {
+                player.Energy.energy = player.Energy.energy.sub(cost);
+                player.TreeUpgrades['EN1'] = level.add(1);
+            }
+        },
+
+        buyMax() {
+            while (player.Energy.energy.gte(this.getCost()) && new OmegaNum(player.TreeUpgrades['EN1'] || 0).lt(this.max)) {
+                this.buy();
+            }
+        },
+
+        isMax() { 
+            let lvl = new OmegaNum(player.TreeUpgrades['EN1'] || 0);
 
             return lvl.gte(this.max); 
         }
