@@ -196,6 +196,33 @@ const ENERGY_MILESTONES = {
 
             if (this.isCompleted()) document.getElementById(this.htmldesc).innerHTML = this.desc();
         },
+    },
+
+    2: {
+        style: {
+            color: "rgb(143, 143, 2)",
+        },
+
+        html: "EnergyMilestone2",
+        htmldesc: "EnergyMilestone2desc",
+
+        requires() { return player.Energy.total.gte(100) && player.Energy.Milestones[2] === false },
+        isCompleted() { return player.Energy.Milestones[2] === true },
+
+        isUnlocked() { return ENERGY_MILESTONES[1].isCompleted() },
+
+        desc() { return `This milestone is a special one! Unlock Energy challenges and 1.35x Energy` },
+
+        complete() {
+            if (this.requires() && !this.isCompleted()) {
+                player.Energy.Milestones[2] = true;
+            }
+
+            document.getElementById(this.html).style.backgroundColor = (this.isCompleted()) ? this.style.color : 'gray'
+            document.getElementById(this.html).style.display = (this.isUnlocked()) ? 'block' : 'none'
+
+            if (this.isCompleted()) document.getElementById(this.htmldesc).innerHTML = this.desc();
+        },
     }
 }
 

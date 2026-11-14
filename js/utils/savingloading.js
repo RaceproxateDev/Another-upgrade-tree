@@ -40,6 +40,7 @@ function getPlayerData() {
 
             Milestones: {},
             Challenges: {},
+            inChallenge: "",
         }
     }
 
@@ -48,6 +49,7 @@ function getPlayerData() {
     for (let x in AUTOMATION) s.Automation[x] = true;
     for (let x in UPG_TREE_MILESTONES) s.tree_upgrader.Milestones[x] = false;
     for (let x in ENERGY_MILESTONES) s.Energy.Milestones[x] = false;
+    for (let x in ENERGY_CHALLENGES) s.Energy.Challenges[x] = false;
 
     return s;
 }
@@ -187,7 +189,12 @@ function update() {
     document.getElementById("PrestigePointGainTxt").textContent = (player.points.gte(1e6) && player.level.gte(6)) ? `You will gain +${format(CURRENCIES.prestigePoints.calcGain())} Prestige Points on reset` : "You need 1,000,000 Points and level 6 atleast";
 
     document.getElementById("AutobuyPointUpgsBtn").style.display = (AUTOMATION['PointUpgAutobuy'].unlocked()) ? 'block' : 'none'
-    document.getElementById("AutobuyPointUpgsBtn").innerHTML = (player.Automation['PointUpgAutobuy'] === true) ? 'Autobuy Point Upgrades: ON' : 'Autobuy Point Upgrades: OFF' 
+    document.getElementById("AutobuyPointUpgsBtn").innerHTML = (player.Automation['PointUpgAutobuy'] === true) ? 'Autobuy Point Upgrades: ON' : 'Autobuy Point Upgrades: OFF'
+    document.getElementById("AutobuyLevelUpgsBtn").style.display = (AUTOMATION['LevelUpgsAutobuy'].unlocked()) ? 'block' : 'none'
+    document.getElementById("AutobuyLevelUpgsBtn").innerHTML = (player.Automation['LevelUpgsAutobuy'] === true) ? 'Autobuy Level Upgrades: ON' : 'Autobuy Level Upgrades: OFF'
+    document.getElementById("AutobuyPrestigeUpgsBtn").style.display = (AUTOMATION['PrestigeUpgsAutobuy'].unlocked()) ? 'block' : 'none'
+    document.getElementById("AutobuyPrestigeUpgsBtn").innerHTML = (player.Automation['PrestigeUpgsAutobuy'] === true) ? 'Autobuy Prestige upgrades: ON' : 'Autobuy Prestige upgrades: OFF'
+
     document.getElementById("PointSoftcapTxt").style.display = (player.points.gte(1e9)) ? 'block' : 'none'
     document.getElementById("PointSoftcapTxt").innerHTML = `Points: ^${format(SOFTCAPS['Points'].effect())} gain`
     document.getElementById("PrestigePointSoftcapTxt").style.display = (player.prestige.points.gte(1000)) ? 'block' : 'none'
@@ -204,6 +211,7 @@ function update() {
     document.getElementById("energyDisplayTxt").style.display = (player.Energy.didEnergy === true) ? 'block' : 'none'
     document.getElementById("energyDisplayTxt").innerHTML = `Energy: ${format(player.Energy.energy)} (+${format(CURRENCIES.energy.calcGain())})`
     document.getElementById("totalEnergyDisplayTxt").innerHTML = `Energy Milestones [${format(player.Energy.total)} Total Energy]`
+    document.getElementById("EnergyChallengesContainer").style.display = (ENERGY_MILESTONES[2].isCompleted()) ? 'block' : 'none'
 
     if (gamePaused === true) return;
 
@@ -221,6 +229,8 @@ function update() {
 
     completeMilestones(UPG_TREE_MILESTONES);
     completeMilestones(ENERGY_MILESTONES);
+
+    updateChallenges(ENERGY_CHALLENGES);
 }
 
 window.addEventListener("load", () => {

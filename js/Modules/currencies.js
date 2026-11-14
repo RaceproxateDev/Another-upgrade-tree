@@ -17,6 +17,8 @@ const CURRENCIES = {
             if (UPG_TREE_MILESTONES[5].isCompleted()) mult = mult.times(3)
             if (ENERGY_MILESTONES[1].isCompleted()) mult = mult.times(10)
             if (TREE_UPGS['EN1'].isMax()) mult = mult.pow(TREE_UPGS['EN1'].effect())
+            if (TREE_UPGS['EN5'].isMax()) mult = mult.pow(TREE_UPGS['EN5'].effect())
+            if (ENERGY_CHALLENGES[1].inChallenge()) mult = mult.pow(0.6)
             
             
             mult = mult.pow(SOFTCAPS['Points'].effect())
@@ -62,6 +64,7 @@ const CURRENCIES = {
             if (UPG_TREE_MILESTONES[4].isCompleted()) mult = mult.times(25)
             if (ENERGY_MILESTONES[1].isCompleted()) mult = mult.times(8)
             if (TREE_UPGS['EN2'].isMax()) mult = mult.times(TREE_UPGS['EN2'].effect())
+            if (ENERGY_CHALLENGES[1].inChallenge()) mult = mult.pow(0.8)
 
             return mult
         }
@@ -105,6 +108,7 @@ const CURRENCIES = {
     energy: {
         calcMult() {
             let mult = new OmegaNum(1)
+            if (ENERGY_MILESTONES[2].isCompleted()) mult = mult.times(1.35)
 
             return mult
         },

@@ -255,7 +255,7 @@ const TREE_UPGS = {
             let exp = new OmegaNum(0.5)
             if (TREE_UPGS['P4'].isMax()) exp = exp.add(0.15)
 
-            return new OmegaNum(1).add(OmegaNum.log10(player.points).pow(exp));
+            return new OmegaNum(1).add(OmegaNum.log10(player.points).pow(exp)).max(1);
         },
 
         unlocked() { return TREE_UPGS[2].isMax(); },
@@ -1653,6 +1653,291 @@ const TREE_UPGS = {
 
         isMax() { 
             let lvl = new OmegaNum(player.TreeUpgrades['EN2'] || 0);
+
+            return lvl.gte(this.max); 
+        }
+    },
+
+    'EN3': {
+        title: "Energical Automation I",
+        desc() { return `Automate Level upgrades` },
+        number: "EN3",
+        curr: "Energy",
+        type: "Energy",
+        size: 65,
+
+        x: 500,
+        y: 1950,
+
+        cost: new OmegaNum(20),
+        scale: new OmegaNum(1),
+        max: new OmegaNum(1),
+
+        style: {
+            backgroundColor: "darkolivegreen",
+            border: "yellow",
+            color: "yellow",
+            branchcolor: "yellow",
+        },
+
+        branches: ['EN2'],
+
+        effect() {
+            return new OmegaNum(1)
+        },
+
+        unlocked() { return TREE_UPGS['EN2'].isMax() },
+
+        getCost() {
+            return this.cost.mul(this.scale.pow(player.TreeUpgrades['EN3']));
+        },
+
+        buy() {
+            let cost = this.getCost();
+            let level = new OmegaNum(player.TreeUpgrades['EN3'] || 0);
+
+            if (player.Energy.energy.gte(cost) && level.lt(this.max)) {
+                player.Energy.energy = player.Energy.energy.sub(cost);
+                player.TreeUpgrades['EN3'] = level.add(1);
+            }
+        },
+
+        buyMax() {
+            while (player.Energy.energy.gte(this.getCost()) && new OmegaNum(player.TreeUpgrades['EN3'] || 0).lt(this.max)) {
+                this.buy();
+            }
+        },
+
+        isMax() { 
+            let lvl = new OmegaNum(player.TreeUpgrades['EN3'] || 0);
+
+            return lvl.gte(this.max); 
+        }
+    },
+
+    'EN4': {
+        title: "Energical Keeper I",
+        desc() { return `Keep Point upgrades on Prestige` },
+        number: "EN4",
+        curr: "Energy",
+        type: "Energy",
+        size: 65,
+
+        x: 600,
+        y: 1950,
+
+        cost: new OmegaNum(50),
+        scale: new OmegaNum(1),
+        max: new OmegaNum(1),
+
+        style: {
+            backgroundColor: "darkolivegreen",
+            border: "yellow",
+            color: "yellow",
+            branchcolor: "yellow",
+        },
+
+        branches: ['EN2'],
+
+        effect() {
+            return new OmegaNum(1)
+        },
+
+        unlocked() { return TREE_UPGS['EN2'].isMax() },
+
+        getCost() {
+            return this.cost.mul(this.scale.pow(player.TreeUpgrades['EN4']));
+        },
+
+        buy() {
+            let cost = this.getCost();
+            let level = new OmegaNum(player.TreeUpgrades['EN4'] || 0);
+
+            if (player.Energy.energy.gte(cost) && level.lt(this.max)) {
+                player.Energy.energy = player.Energy.energy.sub(cost);
+                player.TreeUpgrades['EN4'] = level.add(1);
+            }
+        },
+
+        buyMax() {
+            while (player.Energy.energy.gte(this.getCost()) && new OmegaNum(player.TreeUpgrades['EN4'] || 0).lt(this.max)) {
+                this.buy();
+            }
+        },
+
+        isMax() { 
+            let lvl = new OmegaNum(player.TreeUpgrades['EN4'] || 0);
+
+            return lvl.gte(this.max); 
+        }
+    },
+
+    'EN5': {
+        title: "Energical Boost I",
+        desc() { return `Well, this is a great Energy upgrade because it gives you ^1.25 Points!` },
+        number: "EN5",
+        curr: "Energy",
+        type: "Energy",
+        size: 65,
+
+        x: 700,
+        y: 1950,
+
+        cost: new OmegaNum(100),
+        scale: new OmegaNum(1),
+        max: new OmegaNum(1),
+
+        style: {
+            backgroundColor: "darkolivegreen",
+            border: "yellow",
+            color: "yellow",
+            branchcolor: "yellow",
+        },
+
+        branches: ['EN2'],
+
+        effect() {
+            return new OmegaNum(1.25)
+        },
+
+        unlocked() { return TREE_UPGS['EN2'].isMax() },
+
+        getCost() {
+            return this.cost.mul(this.scale.pow(player.TreeUpgrades['EN5']));
+        },
+
+        buy() {
+            let cost = this.getCost();
+            let level = new OmegaNum(player.TreeUpgrades['EN5'] || 0);
+
+            if (player.Energy.energy.gte(cost) && level.lt(this.max)) {
+                player.Energy.energy = player.Energy.energy.sub(cost);
+                player.TreeUpgrades['EN5'] = level.add(1);
+            }
+        },
+
+        buyMax() {
+            while (player.Energy.energy.gte(this.getCost()) && new OmegaNum(player.TreeUpgrades['EN5'] || 0).lt(this.max)) {
+                this.buy();
+            }
+        },
+
+        isMax() { 
+            let lvl = new OmegaNum(player.TreeUpgrades['EN5'] || 0);
+
+            return lvl.gte(this.max); 
+        }
+    },
+
+    'EN6': {
+        title: "Energical Automation I",
+        desc() { return `It feels all very repetitive, isn't it? well, with this upgrade, automate Prestige upgrades!` },
+        number: "EN6",
+        curr: "Energy",
+        type: "Energy",
+        size: 65,
+
+        x: 550,
+        y: 2050,
+
+        cost: new OmegaNum(800),
+        scale: new OmegaNum(1),
+        max: new OmegaNum(1),
+
+        style: {
+            backgroundColor: "darkolivegreen",
+            border: "yellow",
+            color: "yellow",
+            branchcolor: "yellow",
+        },
+
+        branches: ['EN3', 'EN4'],
+
+        effect() {
+            return new OmegaNum(1)
+        },
+
+        unlocked() { return TREE_UPGS['EN3'].isMax() && TREE_UPGS['EN4'].isMax() },
+
+        getCost() {
+            return this.cost.mul(this.scale.pow(player.TreeUpgrades['EN6']));
+        },
+
+        buy() {
+            let cost = this.getCost();
+            let level = new OmegaNum(player.TreeUpgrades['EN6'] || 0);
+
+            if (player.Energy.energy.gte(cost) && level.lt(this.max)) {
+                player.Energy.energy = player.Energy.energy.sub(cost);
+                player.TreeUpgrades['EN6'] = level.add(1);
+            }
+        },
+
+        buyMax() {
+            while (player.Energy.energy.gte(this.getCost()) && new OmegaNum(player.TreeUpgrades['EN6'] || 0).lt(this.max)) {
+                this.buy();
+            }
+        },
+
+        isMax() { 
+            let lvl = new OmegaNum(player.TreeUpgrades['EN6'] || 0);
+
+            return lvl.gte(this.max); 
+        }
+    },
+
+    'EN7': {
+        title: "Energical Keeper II",
+        desc() { return `Why don't we keep that automation upgrade? Keeps Automation upgrades on tree upgrade` },
+        number: "EN7",
+        curr: "Energy",
+        type: "Energy",
+        size: 65,
+
+        x: 650,
+        y: 2050,
+
+        cost: new OmegaNum(2000),
+        scale: new OmegaNum(1),
+        max: new OmegaNum(1),
+
+        style: {
+            backgroundColor: "darkolivegreen",
+            border: "yellow",
+            color: "yellow",
+            branchcolor: "yellow",
+        },
+
+        branches: ['EN4', 'EN5'],
+
+        effect() {
+            return new OmegaNum(1)
+        },
+
+        unlocked() { return TREE_UPGS['EN4'].isMax() && TREE_UPGS['EN5'].isMax() },
+
+        getCost() {
+            return this.cost.mul(this.scale.pow(player.TreeUpgrades['EN7']));
+        },
+
+        buy() {
+            let cost = this.getCost();
+            let level = new OmegaNum(player.TreeUpgrades['EN7'] || 0);
+
+            if (player.Energy.energy.gte(cost) && level.lt(this.max)) {
+                player.Energy.energy = player.Energy.energy.sub(cost);
+                player.TreeUpgrades['EN7'] = level.add(1);
+            }
+        },
+
+        buyMax() {
+            while (player.Energy.energy.gte(this.getCost()) && new OmegaNum(player.TreeUpgrades['EN7'] || 0).lt(this.max)) {
+                this.buy();
+            }
+        },
+
+        isMax() { 
+            let lvl = new OmegaNum(player.TreeUpgrades['EN7'] || 0);
 
             return lvl.gte(this.max); 
         }
