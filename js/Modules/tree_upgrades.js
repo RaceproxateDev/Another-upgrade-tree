@@ -1600,4 +1600,61 @@ const TREE_UPGS = {
             return lvl.gte(this.max); 
         }
     },
+
+    'EN2': {
+        title: "Greather Boost II",
+        desc() { return `This boost is different! 25x XP` },
+        number: "EN2",
+        curr: "Energy",
+        type: "Energy",
+        size: 65,
+
+        x: 600,
+        y: 1850,
+
+        cost: new OmegaNum(2),
+        scale: new OmegaNum(1),
+        max: new OmegaNum(1),
+
+        style: {
+            backgroundColor: "darkolivegreen",
+            border: "yellow",
+            color: "yellow",
+            branchcolor: "yellow",
+        },
+
+        branches: ['EN1'],
+
+        effect() {
+            return new OmegaNum(25)
+        },
+
+        unlocked() { return TREE_UPGS['EN1'].isMax() },
+
+        getCost() {
+            return this.cost.mul(this.scale.pow(player.TreeUpgrades['EN2']));
+        },
+
+        buy() {
+            let cost = this.getCost();
+            let level = new OmegaNum(player.TreeUpgrades['EN2'] || 0);
+
+            if (player.Energy.energy.gte(cost) && level.lt(this.max)) {
+                player.Energy.energy = player.Energy.energy.sub(cost);
+                player.TreeUpgrades['EN2'] = level.add(1);
+            }
+        },
+
+        buyMax() {
+            while (player.Energy.energy.gte(this.getCost()) && new OmegaNum(player.TreeUpgrades['EN2'] || 0).lt(this.max)) {
+                this.buy();
+            }
+        },
+
+        isMax() { 
+            let lvl = new OmegaNum(player.TreeUpgrades['EN2'] || 0);
+
+            return lvl.gte(this.max); 
+        }
+    },
 }

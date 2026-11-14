@@ -140,7 +140,7 @@ body, html {
 }
 
 ::-webkit-scrollbar {
-    height: 8px;
+    height: 10px;
     width: 8px;
 }
 
