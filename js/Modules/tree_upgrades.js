@@ -1942,4 +1942,61 @@ const TREE_UPGS = {
             return lvl.gte(this.max); 
         }
     },
+
+    'EN8': {
+        title: "Challenging",
+        desc() { return `Did you like that first challenge? I hope you liked it because here's another one. Unlock another energy challenge` },
+        number: "EN8",
+        curr: "Energy",
+        type: "Energy",
+        size: 65,
+
+        x: 600,
+        y: 2150,
+
+        cost: new OmegaNum(6000),
+        scale: new OmegaNum(1),
+        max: new OmegaNum(1),
+
+        style: {
+            backgroundColor: "darkolivegreen",
+            border: "yellow",
+            color: "yellow",
+            branchcolor: "yellow",
+        },
+
+        branches: ['EN6', 'EN7'],
+
+        effect() {
+            return new OmegaNum(1)
+        },
+
+        unlocked() { return TREE_UPGS['EN6'].isMax() && TREE_UPGS['EN7'].isMax() },
+
+        getCost() {
+            return this.cost.mul(this.scale.pow(player.TreeUpgrades['EN8']));
+        },
+
+        buy() {
+            let cost = this.getCost();
+            let level = new OmegaNum(player.TreeUpgrades['EN8'] || 0);
+
+            if (player.Energy.energy.gte(cost) && level.lt(this.max)) {
+                player.Energy.energy = player.Energy.energy.sub(cost);
+                player.TreeUpgrades['EN8'] = level.add(1);
+            }
+        },
+
+        buyMax() {
+            while (player.Energy.energy.gte(this.getCost()) && new OmegaNum(player.TreeUpgrades['EN8'] || 0).lt(this.max)) {
+                this.buy();
+            }
+        },
+
+        isMax() { 
+            let lvl = new OmegaNum(player.TreeUpgrades['EN8'] || 0);
+
+            return lvl.gte(this.max); 
+        }
+    },
 }
