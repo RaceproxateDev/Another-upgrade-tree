@@ -1999,4 +1999,61 @@ const TREE_UPGS = {
             return lvl.gte(this.max); 
         }
     },
+
+    'EN9': {
+        title: "Passiver I",
+        desc() { return `Prestiging again and again and again... It's boring! Why don't we make that u can get passive Prestige Point gain? Get +1% of Prestige Points that u would gain on reset/s` },
+        number: "EN9",
+        curr: "Energy",
+        type: "Energy",
+        size: 65,
+
+        x: 650,
+        y: 2250,
+
+        cost: new OmegaNum(14000),
+        scale: new OmegaNum(1),
+        max: new OmegaNum(1),
+
+        style: {
+            backgroundColor: "darkolivegreen",
+            border: "yellow",
+            color: "yellow",
+            branchcolor: "yellow",
+        },
+
+        branches: ['EN8'],
+
+        effect() {
+            return new OmegaNum(1)
+        },
+
+        unlocked() { return TREE_UPGS['EN8'].isMax() && ENERGY_CHALLENGES[2].isCompleted() },
+
+        getCost() {
+            return this.cost.mul(this.scale.pow(player.TreeUpgrades['EN9']));
+        },
+
+        buy() {
+            let cost = this.getCost();
+            let level = new OmegaNum(player.TreeUpgrades['EN9'] || 0);
+
+            if (player.Energy.energy.gte(cost) && level.lt(this.max)) {
+                player.Energy.energy = player.Energy.energy.sub(cost);
+                player.TreeUpgrades['EN9'] = level.add(1);
+            }
+        },
+
+        buyMax() {
+            while (player.Energy.energy.gte(this.getCost()) && new OmegaNum(player.TreeUpgrades['EN9'] || 0).lt(this.max)) {
+                this.buy();
+            }
+        },
+
+        isMax() { 
+            let lvl = new OmegaNum(player.TreeUpgrades['EN9'] || 0);
+
+            return lvl.gte(this.max); 
+        }
+    },
 }

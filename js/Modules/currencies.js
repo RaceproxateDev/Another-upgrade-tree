@@ -19,7 +19,7 @@ const CURRENCIES = {
             if (TREE_UPGS['EN1'].isMax()) mult = mult.pow(TREE_UPGS['EN1'].effect())
             if (TREE_UPGS['EN5'].isMax()) mult = mult.pow(TREE_UPGS['EN5'].effect())
             if (ENERGY_CHALLENGES[1].inChallenge()) mult = mult.pow(0.6)
-            
+            if (ENERGY_CHALLENGES[2].isCompleted()) mult = mult.times(10)
             
             mult = mult.pow(SOFTCAPS['Points'].effect())
 
@@ -78,6 +78,8 @@ const CURRENCIES = {
             if (TREE_UPGS[11].isMax()) mult = mult.times(TREE_UPGS[11].effect())
             if (UPG_TREE_MILESTONES[2].isCompleted()) mult = mult.times(2)
             if (ENERGY_MILESTONES[1].isCompleted()) mult = mult.times(3)
+            if (ENERGY_CHALLENGES[2].inChallenge()) mult = mult.div(1000).sqrt()
+            if (ENERGY_CHALLENGES[2].isCompleted()) mult = mult.pow(1.1)
 
             return mult;
         },
@@ -87,6 +89,13 @@ const CURRENCIES = {
             let exp2 = new OmegaNum(0.85)
 
             return player.points.div(1e6).pow(exp1).add(player.level.div(6).pow(exp2)).times(this.calcMult())
+        },
+
+        calcPassiveGain() {
+            let p = new OmegaNum(0)
+            if (TREE_UPGS['EN9'].isMax()) p = p.add(0.01)
+
+            return this.calcGain().times(p)
         },
     },
 

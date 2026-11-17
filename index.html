@@ -125,12 +125,20 @@
             <div style="border: 3px solid yellow; overflow: hidden auto;" id="EnergyChallengesContainer">
                 <h1 style="color: yellow;">Energy Challenges</h1>
                 <p style="color: yellow;">Click on a challenge to enter! WARNING: Entering a challenge will perform a Energy reset.</p>
-                <button id="EnergyChallenge1" class="challengeBtn" style="border-color: darkkhaki; background-color: darkolivegreen;" onclick="ENERGY_CHALLENGES[1].enterexit()">
-                    <h3 style="color: yellow;">The First Challenge</h3>
-                    <p style="color: yellow;">^0.6 Points and ^0.8 XP</p>
-                    <h4 style="color: yellow;">Goal: Level 35</h4>
-                    <h4 style="color: yellow;">Reward: Weaken Prestige softcap</h4>
-                </button>
+                <div class="row">
+                    <button id="EnergyChallenge1" class="challengeBtn" style="border-color: darkkhaki; background-color: rgb(102, 102, 3);" onclick="ENERGY_CHALLENGES[1].enterexit()">
+                        <h3 style="color: yellow;">The First Challenge</h3>
+                        <p style="color: yellow;">^0.6 Points and ^0.8 XP</p>
+                        <h4 style="color: yellow;">Goal: Level 35</h4>
+                        <h4 style="color: yellow;">Reward: Weaken Prestige softcap</h4>
+                    </button>
+                    <button id="EnergyChallenge2" class="challengeBtn" style="border-color: darkkhaki; background-color: rgb(102, 102, 3);" onclick="ENERGY_CHALLENGES[2].enterexit()">
+                        <h3 style="color: yellow;">Prestige Reduction</h3>
+                        <p style="color: yellow;">Your Prestige point gain is divided by 1,000 then square rooted</p>
+                        <h4 style="color: yellow;">Goal: 1e18 Prestige Points</h4>
+                        <h4 style="color: yellow;">Reward: ^1.1 Prestige Points and 10x Points, unlock more Energy upgrades</h4>
+                    </button>
+                </div>
             </div>
         </div>
     </body>

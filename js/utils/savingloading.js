@@ -217,6 +217,7 @@ function update() {
 
     player.points = player.points.add(CURRENCIES.points.calcMult().mul(0.1));
     player.XP = player.XP.add(CURRENCIES.XP.calcMult().mul(0.1))
+    player.prestige.points = player.prestige.points.add(CURRENCIES.prestigePoints.calcPassiveGain())
 
     if (player.XP.gte(CURRENCIES.level.calcMaxLevelXPReq())) {
         player.XP = new OmegaNum(0)
