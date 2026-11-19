@@ -29,6 +29,7 @@ const SOFTCAPS = {
             let r = new OmegaNum(1).div(player.prestige.points.log10().pow(p)).max(0.1)
 
             if (ENERGY_CHALLENGES[1].isCompleted()) p = p.sub(0.01)
+            if (TREE_UPGS['EN11'].isMax()) p = p.sub(0.01)
 
             if (player.prestige.points.gte(1000)) return r;
             return new OmegaNum(1)

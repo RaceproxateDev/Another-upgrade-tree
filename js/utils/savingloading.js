@@ -213,6 +213,8 @@ function update() {
     document.getElementById("totalEnergyDisplayTxt").innerHTML = `Energy Milestones [${format(player.Energy.total)} Total Energy]`
     document.getElementById("EnergyChallengesContainer").style.display = (ENERGY_MILESTONES[2].isCompleted()) ? 'block' : 'none'
 
+    document.getElementById("teleportcol").style.display = (TREE_UPGS['ENQ1'].isMax()) ? 'block' : 'none'
+
     if (gamePaused === true) return;
 
     player.points = player.points.add(CURRENCIES.points.calcMult().mul(0.1));

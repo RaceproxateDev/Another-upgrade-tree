@@ -1560,7 +1560,7 @@ const TREE_UPGS = {
         max: new OmegaNum(1),
 
         style: {
-            backgroundColor: "darkolivegreen",
+            backgroundColor: "rgb(134, 134, 0)",
             border: "yellow",
             color: "yellow",
             branchcolor: "yellow",
@@ -1617,7 +1617,7 @@ const TREE_UPGS = {
         max: new OmegaNum(1),
 
         style: {
-            backgroundColor: "darkolivegreen",
+            backgroundColor: "rgb(134, 134, 0)",
             border: "yellow",
             color: "yellow",
             branchcolor: "yellow",
@@ -1674,7 +1674,7 @@ const TREE_UPGS = {
         max: new OmegaNum(1),
 
         style: {
-            backgroundColor: "darkolivegreen",
+            backgroundColor: "rgb(134, 134, 0)",
             border: "yellow",
             color: "yellow",
             branchcolor: "yellow",
@@ -1731,7 +1731,7 @@ const TREE_UPGS = {
         max: new OmegaNum(1),
 
         style: {
-            backgroundColor: "darkolivegreen",
+            backgroundColor: "rgb(134, 134, 0)",
             border: "yellow",
             color: "yellow",
             branchcolor: "yellow",
@@ -1788,7 +1788,7 @@ const TREE_UPGS = {
         max: new OmegaNum(1),
 
         style: {
-            backgroundColor: "darkolivegreen",
+            backgroundColor: "rgb(134, 134, 0)",
             border: "yellow",
             color: "yellow",
             branchcolor: "yellow",
@@ -1845,7 +1845,7 @@ const TREE_UPGS = {
         max: new OmegaNum(1),
 
         style: {
-            backgroundColor: "darkolivegreen",
+            backgroundColor: "rgb(134, 134, 0)",
             border: "yellow",
             color: "yellow",
             branchcolor: "yellow",
@@ -1902,7 +1902,7 @@ const TREE_UPGS = {
         max: new OmegaNum(1),
 
         style: {
-            backgroundColor: "darkolivegreen",
+            backgroundColor: "rgb(134, 134, 0)",
             border: "yellow",
             color: "yellow",
             branchcolor: "yellow",
@@ -1959,7 +1959,7 @@ const TREE_UPGS = {
         max: new OmegaNum(1),
 
         style: {
-            backgroundColor: "darkolivegreen",
+            backgroundColor: "rgb(134, 134, 0)",
             border: "yellow",
             color: "yellow",
             branchcolor: "yellow",
@@ -2016,7 +2016,7 @@ const TREE_UPGS = {
         max: new OmegaNum(1),
 
         style: {
-            backgroundColor: "darkolivegreen",
+            backgroundColor: "rgb(134, 134, 0)",
             border: "yellow",
             color: "yellow",
             branchcolor: "yellow",
@@ -2052,6 +2052,177 @@ const TREE_UPGS = {
 
         isMax() { 
             let lvl = new OmegaNum(player.TreeUpgrades['EN9'] || 0);
+
+            return lvl.gte(this.max); 
+        }
+    },
+
+    'EN10': {
+        title: "Energy Energizer I",
+        desc() { return `Resetting for Energy again and again for just a bit of Energy... Doubles Energy gain!` },
+        number: "EN10",
+        curr: "Energy",
+        type: "Energy",
+        size: 65,
+
+        x: 550,
+        y: 2250,
+
+        cost: new OmegaNum(25000),
+        scale: new OmegaNum(1),
+        max: new OmegaNum(1),
+
+        style: {
+            backgroundColor: "rgb(134, 134, 0)",
+            border: "yellow",
+            color: "yellow",
+            branchcolor: "yellow",
+        },
+
+        branches: ['EN8'],
+
+        effect() {
+            return new OmegaNum(2)
+        },
+
+        unlocked() { return TREE_UPGS['EN8'].isMax() && ENERGY_CHALLENGES[2].isCompleted() },
+
+        getCost() {
+            return this.cost.mul(this.scale.pow(player.TreeUpgrades['EN10']));
+        },
+
+        buy() {
+            let cost = this.getCost();
+            let level = new OmegaNum(player.TreeUpgrades['EN10'] || 0);
+
+            if (player.Energy.energy.gte(cost) && level.lt(this.max)) {
+                player.Energy.energy = player.Energy.energy.sub(cost);
+                player.TreeUpgrades['EN10'] = level.add(1);
+            }
+        },
+
+        buyMax() {
+            while (player.Energy.energy.gte(this.getCost()) && new OmegaNum(player.TreeUpgrades['EN10'] || 0).lt(this.max)) {
+                this.buy();
+            }
+        },
+
+        isMax() { 
+            let lvl = new OmegaNum(player.TreeUpgrades['EN10'] || 0);
+
+            return lvl.gte(this.max); 
+        }
+    },
+
+    'ENQ1': {
+        title: "Energized QoL I",
+        desc() { return `Going from one point to another is tiring, unlock the Teleporter! (Also unlock the Point, Prestige and Energy teleporters) <br> <p style='color: red;'>[PERMANENT]</p>` },
+        number: "ENQ1",
+        curr: "Energy",
+        type: "Energy[P]",
+        size: 65,
+
+        x: 400,
+        y: 2200,
+
+        cost: new OmegaNum(1),
+        scale: new OmegaNum(1),
+        max: new OmegaNum(1),
+
+        style: {
+            backgroundColor: "rgb(134, 134, 0)",
+            border: "yellow",
+            color: "yellow",
+            branchcolor: "yellow",
+        },
+
+        branches: [],
+
+        effect() {
+            return new OmegaNum(2)
+        },
+
+        unlocked() { return TREE_UPGS['EN8'].isMax() && ENERGY_CHALLENGES[2].isCompleted() },
+
+        getCost() {
+            return this.cost.mul(this.scale.pow(player.TreeUpgrades['ENQ1']));
+        },
+
+        buy() {
+            let cost = this.getCost();
+            let level = new OmegaNum(player.TreeUpgrades['ENQ1'] || 0);
+
+            if (player.Energy.energy.gte(cost) && level.lt(this.max)) {
+                player.Energy.energy = player.Energy.energy.sub(cost);
+                player.TreeUpgrades['ENQ1'] = level.add(1);
+            }
+        },
+
+        buyMax() {
+            while (player.Energy.energy.gte(this.getCost()) && new OmegaNum(player.TreeUpgrades['ENQ1'] || 0).lt(this.max)) {
+                this.buy();
+            }
+        },
+
+        isMax() { 
+            let lvl = new OmegaNum(player.TreeUpgrades['ENQ1'] || 0);
+
+            return lvl.gte(this.max); 
+        }
+    },
+
+    'EN11': {
+        title: "Energized Prestige",
+        desc() { return `This prestige softcap... Well, weaken it! Weakens prestige softcap.` },
+        number: "EN11",
+        curr: "Energy",
+        type: "Energy",
+        size: 65,
+
+        x: 600,
+        y: 2350,
+
+        cost: new OmegaNum(80000),
+        scale: new OmegaNum(1),
+        max: new OmegaNum(1),
+
+        style: {
+            backgroundColor: "rgb(134, 134, 0)",
+            border: "yellow",
+            color: "yellow",
+            branchcolor: "yellow",
+        },
+
+        branches: ['EN10', 'EN9'],
+
+        effect() {
+            return new OmegaNum(1)
+        },
+
+        unlocked() { return TREE_UPGS['EN10'].isMax() && TREE_UPGS['EN9'].isMax() },
+
+        getCost() {
+            return this.cost.mul(this.scale.pow(player.TreeUpgrades['EN11']));
+        },
+
+        buy() {
+            let cost = this.getCost();
+            let level = new OmegaNum(player.TreeUpgrades['EN11'] || 0);
+
+            if (player.Energy.energy.gte(cost) && level.lt(this.max)) {
+                player.Energy.energy = player.Energy.energy.sub(cost);
+                player.TreeUpgrades['EN11'] = level.add(1);
+            }
+        },
+
+        buyMax() {
+            while (player.Energy.energy.gte(this.getCost()) && new OmegaNum(player.TreeUpgrades['EN11'] || 0).lt(this.max)) {
+                this.buy();
+            }
+        },
+
+        isMax() { 
+            let lvl = new OmegaNum(player.TreeUpgrades['EN11'] || 0);
 
             return lvl.gte(this.max); 
         }

@@ -13,13 +13,20 @@
                 <h3 class="ui currencyContainer" id="pointsDisplayTxt">Points: 0 (+0/s)</h3>
                 <h3 class="ui currencyContainer" id="levelsDisplayTxt" style="border-color: blue; background-color: darkblue; color: steelblue;">Level: 0 (XP: 0/10) [1.00x Points]</h3>
                 <h3 class="ui currencyContainer" id="prestigeDisplayTxt" style="border-color: cyan; background-color: darkcyan; color: cyan;">Prestige Points: 0 (+0)</h3>
-                <h3 class="ui currencyContainer" id="energyDisplayTxt" style="border-color: yellow; background-color: darkolivegreen; color: yellow;">Energy: 0 (+0)</h3>
+                <h3 class="ui currencyContainer" id="energyDisplayTxt" style="border-color: yellow; background-color: rgb(134, 134, 0); color: yellow;">Energy: 0 (+0)</h3>
             </div>
             <div class="ui row" style="border: 3px solid white; border-radius: 10px; background-color: black;">
                 <button class="ui tab" onclick="showContent('SettingsContent')">Settings</button>
                 <button class="ui tab" id="PrestigeTab" onclick="showContent('PrestigeContent')" style="border-color: cyan; background-color: darkcyan; color: cyan;">Prestige</button>
                 <button class="ui tab" id="UpgradeTreeTab" onclick="showContent('UpgradeTreeContent')" style="border-color: lime; background-color: green; width: auto; color: lime;">Upgrade your Tree</button>
-                <button class="ui tab" id="EnergyResetTab" onclick="showContent('EnergyContent')" style="color: yellow; background-color: darkolivegreen; border-color: yellow;">Energy</button>
+                <button class="ui tab" id="EnergyResetTab" onclick="showContent('EnergyContent')" style="color: yellow; background-color: rgb(134, 134, 0); border-color: yellow;">Energy</button>
+            </div>
+        </div>
+        <div class="col" style="bottom: 0;" id="teleportcol">
+            <div class="ui row" style="border: 3px solid white; border-radius: 10px; background-color: black;">
+                <button style="width: 90px; border-color: white;" onclick="teleportCoordinates(34, 146)">To Point Tree</button>
+                <button style="width: 110px; background-color: darkcyan; border-color: cyan; color: cyan;" onclick="teleportCoordinates(-11, -682)">To Prestige Tree</button>
+                <button style="width: 90px; background-color: rgb(134, 134, 0); color: yellow; border-color: yellow;" onclick="teleportCoordinates(63, -1599)">To Energy Tree</button>
             </div>
         </div>
 
@@ -49,7 +56,7 @@
             <p>right click an upgrade to buy max it.</p>
             <h3>Automation</h3>
             <div class="row">
-                <button style="width: 200px; transform: scale(0.95);" id="AutobuyPointUpgsBtn" onclick="AUTOMATION['PointUpgAutobuy'].onoff()">Autobuy Point Upgrades: ON</button>
+                <button style="width: 200px; transform: scale(0.95); border-color: white;" id="AutobuyPointUpgsBtn" onclick="AUTOMATION['PointUpgAutobuy'].onoff()">Autobuy Point Upgrades: ON</button>
                 <button style="width: 200px; transform: scale(0.95); border-color: blue; background-color: darkblue; color: steelblue;" id="AutobuyLevelUpgsBtn" onclick="AUTOMATION['LevelUpgsAutobuy'].onoff()">Autobuy Level Upgrades: ON</button>
                 <button style="width: 200px; transform: scale(0.95); border-color: cyan; background-color: darkcyan; color: cyan;" id="AutobuyPrestigeUpgsBtn" onclick="AUTOMATION['PrestigeUpgsAutobuy'].onoff()">Autobuy Prestige Upgrades: ON</button>
             </div>
@@ -64,7 +71,7 @@
             <p style="color: cyan;">Reset your points and levels, and their upgrades, in return you get Prestige Points</p>
             <h2 id="PrestigePointGainTxt" style="color: cyan;">You will gain +0 Prestige Points on reset</h2>
 
-            <button class="ui resetBtn" style="border-color: cyan; color: cyan; background-color: rgb(22, 52, 52);" onclick="RESETS.prestige.reset(false)">Prestige</button>
+            <button class="ui resetBtn" style="border-color: cyan; color: cyan; background-color: rgb(0, 101, 101);" onclick="RESETS.prestige.reset(false)">Prestige</button>
         </div>
         <div class="ui content" id="UpgradeTreeContent" style="background-color: green; border: 5px solid lime; overflow: hidden auto;">
             <button style="position: absolute; width: 50px; margin-left: 453px; margin-top: 5px; border-color: lime; background-color: green;" onclick="showContent('')">X</button>
@@ -103,12 +110,12 @@
             </div>
         </div>
 
-        <div class="ui content" id="EnergyContent" style="background-color: darkolivegreen; border: 5px solid yellow; overflow: hidden auto;">
-            <button style="position: absolute; width: 50px; margin-left: 453px; margin-top: 5px; border-color: yellow; background-color: darkolivegreen;" onclick="showContent('')">X</button>
+        <div class="ui content" id="EnergyContent" style="background-color: rgb(134, 134, 0); border: 5px solid yellow; overflow: hidden auto;">
+            <button style="position: absolute; width: 50px; margin-left: 453px; margin-top: 5px; border-color: yellow; background-color: rgb(134, 134, 0);" onclick="showContent('')">X</button>
             <h1 style="color: yellow;">Energy</h1>
             <p style="color: yellow;">Resets EVERYTHING before this, including the tree upgrader.</p>
             <h3 style="color: yellow;" id="EnergyGainTxt">You will gain +0 Energy on reset</h3>
-            <button class="ui resetBtn" style="color: yellow; background-color: darkgreen; border-color: yellow;" onclick="RESETS.energy.reset(false)">Energy</button>
+            <button class="ui resetBtn" style="color: yellow; background-color: rgb(102, 102, 3); border-color: yellow;" onclick="RESETS.energy.reset(false)">Energy</button>
 
             <h2 style="color: yellow;" id="totalEnergyDisplayTxt">Energy Milestones [0 Total Energy]</h2>
             <div style="border: 3px solid yellow; width: 800px; height: 400px; margin-left: auto; margin-right: auto; overflow: hidden auto;">
@@ -125,7 +132,7 @@
             <div style="border: 3px solid yellow; overflow: hidden auto;" id="EnergyChallengesContainer">
                 <h1 style="color: yellow;">Energy Challenges</h1>
                 <p style="color: yellow;">Click on a challenge to enter! WARNING: Entering a challenge will perform a Energy reset.</p>
-                <div class="row">
+                <div class="row" style="">
                     <button id="EnergyChallenge1" class="challengeBtn" style="border-color: darkkhaki; background-color: rgb(102, 102, 3);" onclick="ENERGY_CHALLENGES[1].enterexit()">
                         <h3 style="color: yellow;">The First Challenge</h3>
                         <p style="color: yellow;">^0.6 Points and ^0.8 XP</p>

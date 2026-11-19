@@ -191,6 +191,13 @@ window.addEventListener("mouseup", (event) => {
     canvas.style.cursor = "default";
 });
 
+function teleportCoordinates(x, y) {
+    camx = x;
+    camy = y;
+
+    drawTreeUpgs(TREE_UPGS);
+}
+
 function openUpgradeInfo(loc, id) {
     const panel = document.getElementById("infoPanel");
     panel.style.display = "flex";
