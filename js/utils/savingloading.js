@@ -12,7 +12,7 @@ const settingsInfo = {
 
 function getPlayerData() {
     let s = {
-        dialogues_triggered: [],
+        dialogues_triggered: {},
 
         points: new OmegaNum(0),
         TreeUpgrades: {},

@@ -275,7 +275,7 @@ function startDialogue(dialogueId) {
 
     if (current !== null) return;
 
-    if (!d || !d.trigger()) return;
+    if (!d || d.trigger() === false) return;
 
     current = d;
     cline = 1;
