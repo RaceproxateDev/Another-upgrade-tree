@@ -196,11 +196,11 @@ function update() {
     document.getElementById("AutobuyPrestigeUpgsBtn").innerHTML = (player.Automation['PrestigeUpgsAutobuy'] === true) ? 'Autobuy Prestige upgrades: ON' : 'Autobuy Prestige upgrades: OFF'
 
     document.getElementById("PointSoftcapTxt").style.display = (player.points.gte(1e9)) ? 'block' : 'none'
-    document.getElementById("PointSoftcapTxt").innerHTML = `Points: ^${format(SOFTCAPS['Points'].effect())} gain`
+    document.getElementById("PointSoftcapTxt").innerHTML = `[At 1e9 Points] Points: ^${format(SOFTCAPS['Points'].effect())} gain`
     document.getElementById("PrestigePointSoftcapTxt").style.display = (player.prestige.points.gte(1000)) ? 'block' : 'none'
-    document.getElementById("PrestigePointSoftcapTxt").innerHTML = `Prestige Points: ^${format(SOFTCAPS['Prestige'].effect())} gain`
+    document.getElementById("PrestigePointSoftcapTxt").innerHTML = `[At 1,000 Prestige Points] Prestige Points: ^${format(SOFTCAPS['Prestige'].effect())} gain`
     document.getElementById("LevelSoftcapTxt").style.display = (player.level.gte(25)) ? 'block' : 'none'
-    document.getElementById("LevelSoftcapTxt").innerHTML = `Level: ^${format(SOFTCAPS['Levels'].effect())} req.`
+    document.getElementById("LevelSoftcapTxt").innerHTML = `[At Level 25] Level: ^${format(SOFTCAPS['Levels'].effect())} req.`
 
     document.getElementById("UpgradeTreeTab").style.display = (TREE_UPGS['lvl4'].isMax() || player.tree_upgrader.didUpgrade === true) ? 'block' : 'none'
     document.getElementById("UpgradeTreeReqTxt").innerHTML = `You need level ${format(CURRENCIES.upgrades_tree.calcReq())}`
