@@ -1971,7 +1971,7 @@ const TREE_UPGS = {
             return new OmegaNum(1)
         },
 
-        unlocked() { return TREE_UPGS['EN6'].isMax() && TREE_UPGS['EN7'].isMax() },
+        unlocked() { return TREE_UPGS['EN6'].isMax() && TREE_UPGS['EN7'].isMax() && ENERGY_CHALLENGES[1].isCompleted() },
 
         getCost() {
             return this.cost.mul(this.scale.pow(player.TreeUpgrades['EN8']));
