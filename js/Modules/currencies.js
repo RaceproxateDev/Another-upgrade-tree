@@ -20,6 +20,7 @@ const CURRENCIES = {
             if (TREE_UPGS['EN5'].isMax()) mult = mult.pow(TREE_UPGS['EN5'].effect())
             if (ENERGY_CHALLENGES[1].inChallenge()) mult = mult.pow(0.6)
             if (ENERGY_CHALLENGES[2].isCompleted()) mult = mult.times(10)
+            if (ENERGY_CHALLENGES[2].inChallenge()) mult = mult.pow(0.9)
             
             mult = mult.pow(SOFTCAPS['Points'].effect())
 
@@ -80,6 +81,7 @@ const CURRENCIES = {
             if (ENERGY_MILESTONES[1].isCompleted()) mult = mult.times(3)
             if (ENERGY_CHALLENGES[2].inChallenge()) mult = mult.div(1000).sqrt()
             if (ENERGY_CHALLENGES[2].isCompleted()) mult = mult.pow(1.1)
+            if (ENERGY_MILESTONES[3].isCompleted()) mult = mult.times(ENERGY_MILESTONES[3].effect())
 
             return mult;
         },

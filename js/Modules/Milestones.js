@@ -223,6 +223,39 @@ const ENERGY_MILESTONES = {
 
             if (this.isCompleted()) document.getElementById(this.htmldesc).innerHTML = this.desc();
         },
+    },
+
+    3: {
+        style: {
+            color: "rgb(143, 143, 2)",
+        },
+
+        html: "EnergyMilestone3",
+        htmldesc: "EnergyMilestone3desc",
+
+        requires() { return player.Energy.total.gte(15000) && player.Energy.Milestones[3] === false },
+        isCompleted() { return player.Energy.Milestones[3] === true },
+
+        isUnlocked() { return ENERGY_MILESTONES[2].isCompleted() },
+
+        desc() { return `Those tree upgrades are a bit useless... Boost Prestige Point gain based on Tree Upgrades! <br><br> Currently: ${format(this.effect())}x Prestige Points` },
+
+        complete() {
+            if (this.requires() && !this.isCompleted()) {
+                player.Energy.Milestones[3] = true;
+            }
+
+            document.getElementById(this.html).style.backgroundColor = (this.isCompleted()) ? this.style.color : 'gray'
+            document.getElementById(this.html).style.display = (this.isUnlocked()) ? 'block' : 'none'
+
+            if (this.isCompleted()) document.getElementById(this.htmldesc).innerHTML = this.desc();
+        },
+
+        effect() {
+            let exp = new OmegaNum(1.25)
+
+            return new OmegaNum(1).add(player.tree_upgrader.upgrades.pow(exp))
+        },
     }
 }
 

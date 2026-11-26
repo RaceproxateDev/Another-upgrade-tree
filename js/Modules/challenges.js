@@ -31,7 +31,7 @@ const ENERGY_CHALLENGES = {
 
     2: {
         inChallenge() { return player.Energy.inChallenge === "Prestige Reduction" },
-        requires() { return player.prestige.points.gte(1e18) },
+        requires() { return player.prestige.points.gte(1e16) },
         unlocked() { return TREE_UPGS['EN8'].isMax() },
         enterexit() { 
             if (!this.inChallenge()) {
