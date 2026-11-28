@@ -2182,7 +2182,7 @@ const TREE_UPGS = {
         x: 600,
         y: 2350,
 
-        cost: new OmegaNum(80000),
+        cost: new OmegaNum(60000),
         scale: new OmegaNum(1),
         max: new OmegaNum(1),
 
