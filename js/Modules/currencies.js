@@ -121,6 +121,7 @@ const CURRENCIES = {
             let mult = new OmegaNum(1)
             if (ENERGY_MILESTONES[2].isCompleted()) mult = mult.times(1.35)
             if (TREE_UPGS['EN10'].isMax()) mult = mult.times(TREE_UPGS['EN10'].effect())
+            if (TREE_UPGS['EN12'].isMax()) mult = mult.times(TREE_UPGS['EN12'].effect())
 
             return mult
         },

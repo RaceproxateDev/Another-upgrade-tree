@@ -2227,4 +2227,61 @@ const TREE_UPGS = {
             return lvl.gte(this.max); 
         }
     },
+
+    'EN12': {
+        title: "Energized Energy",
+        desc() { return `Triples your Energy gain!` },
+        number: "EN12",
+        curr: "Energy",
+        type: "Energy",
+        size: 65,
+
+        x: 700,
+        y: 2350,
+
+        cost: new OmegaNum(75000),
+        scale: new OmegaNum(1),
+        max: new OmegaNum(1),
+
+        style: {
+            backgroundColor: "rgb(134, 134, 0)",
+            border: "yellow",
+            color: "yellow",
+            branchcolor: "yellow",
+        },
+
+        branches: ['EN11'],
+
+        effect() {
+            return new OmegaNum(3)
+        },
+
+        unlocked() { return TREE_UPGS['EN11'].isMax() },
+
+        getCost() {
+            return this.cost.mul(this.scale.pow(player.TreeUpgrades['EN12']));
+        },
+
+        buy() {
+            let cost = this.getCost();
+            let level = new OmegaNum(player.TreeUpgrades['EN12'] || 0);
+
+            if (player.Energy.energy.gte(cost) && level.lt(this.max)) {
+                player.Energy.energy = player.Energy.energy.sub(cost);
+                player.TreeUpgrades['EN12'] = level.add(1);
+            }
+        },
+
+        buyMax() {
+            while (player.Energy.energy.gte(this.getCost()) && new OmegaNum(player.TreeUpgrades['EN12'] || 0).lt(this.max)) {
+                this.buy();
+            }
+        },
+
+        isMax() { 
+            let lvl = new OmegaNum(player.TreeUpgrades['EN12'] || 0);
+
+            return lvl.gte(this.max); 
+        }
+    },
 }
