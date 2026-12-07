@@ -178,6 +178,10 @@ body, html {
     * {
         zoom: 0.65;
     }
+
+    .dialogue {
+        scale: 0.9;
+    }
 }
 
 
@@ -185,10 +189,18 @@ body, html {
     * {
         zoom: 0.8;
     }
+
+    .dialogue {
+        scale: 0.85;
+    }
 }
 
 @media (max-width: 600px) {
     * {
         zoom: 0.45;
+    }
+
+    .dialogue {
+        scale: 0.8;
     }
 }
