@@ -257,6 +257,46 @@ const DIALOGUES = {
             txt: "well, for now, that's all... see you later.",
             next: null,
         }
+    },
+
+    8: {
+        trigger() { return TREE_UPGS['EN13'].isMax() && player.dialogues_triggered[8] === false && false },
+
+        1: {
+            name: "???",
+            txt: "Well, you progressed a lot, it's time for me to present to you a new layer.",
+            next: 2,
+        },
+        2: {
+            name: "???",
+            txt: "It's not the next layer, it's a side layer.",
+            next: 3,
+        },
+        3: {
+            name: "???",
+            txt: "this side layer will reset all your energy and perform an energy reset.",
+            next: 4,
+        },
+        4: {
+            name: "???",
+            txt: "this reset will contain more milestones, but another type...",
+            next: 5,
+        },
+        5: {
+            name: "???",
+            txt: "Oh! Boosts, you reach a certain amount and it boosts a currency based on your power...",
+            next: 6,
+        },
+        6: {
+            name: "???",
+            txt: "Also, power gain will be based on Energy and power will be useful for the next layer.",
+            next: 7,
+        },
+        7: {
+            name: "???",
+            txt: "Well, that's it for all, see you later.",
+            next: null,
+        }
     }
 }
 

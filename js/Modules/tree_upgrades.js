@@ -2284,4 +2284,61 @@ const TREE_UPGS = {
             return lvl.gte(this.max); 
         }
     },
+
+    'EN13': {
+        title: "Energized Energy",
+        desc() { return `Unlock a new side reset layer. [Soon]` },
+        number: "EN12",
+        curr: "Energy",
+        type: "Energy",
+        size: 65,
+
+        x: 600,
+        y: 2450,
+
+        cost: new OmegaNum(100000),
+        scale: new OmegaNum(1),
+        max: new OmegaNum(1),
+
+        style: {
+            backgroundColor: "rgb(134, 134, 0)",
+            border: "yellow",
+            color: "yellow",
+            branchcolor: "yellow",
+        },
+
+        branches: ['EN12'],
+
+        effect() {
+            return new OmegaNum(1)
+        },
+
+        unlocked() { return TREE_UPGS['EN12'].isMax() },
+
+        getCost() {
+            return this.cost.mul(this.scale.pow(player.TreeUpgrades['EN13']));
+        },
+
+        buy() {
+            let cost = this.getCost();
+            let level = new OmegaNum(player.TreeUpgrades['EN13'] || 0);
+
+            if (player.Energy.energy.gte(cost) && level.lt(this.max)) {
+                player.Energy.energy = player.Energy.energy.sub(cost);
+                player.TreeUpgrades['EN13'] = level.add(1);
+            }
+        },
+
+        buyMax() {
+            while (player.Energy.energy.gte(this.getCost()) && new OmegaNum(player.TreeUpgrades['EN13'] || 0).lt(this.max)) {
+                this.buy();
+            }
+        },
+
+        isMax() { 
+            let lvl = new OmegaNum(player.TreeUpgrades['EN13'] || 0);
+
+            return lvl.gte(this.max); 
+        }
+    },
 }
