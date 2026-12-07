@@ -355,13 +355,13 @@ function nextDialogLine() {
 
     if (isChat) {
         clearInterval(ti)
-        document.getElementById("DialogueTxt").textContent = current[cline].txt;
+        document.getElementById("DialogueTxt").textContent = line.txt;
 
         isChat = false;
         return;
     }
 
-    if (line.next === null) {
+    if (line.next === null && !isChat) {
         player.dialogues_triggered[cid] = true;
         endDialogue(); 
         return;
