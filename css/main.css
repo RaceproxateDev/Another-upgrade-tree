@@ -167,3 +167,11 @@ body, html {
     width: 15.625rem;
     height: 15.625rem;
 }
+
+.closeBtn {
+    position: absolute;
+    top: 0.3125rem;
+    right: 0.3125rem;
+    width: 3.125rem;
+    margin: 0;
+}

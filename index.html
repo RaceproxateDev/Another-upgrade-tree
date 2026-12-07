@@ -47,7 +47,7 @@
         </div>
 
         <div class="ui content" id="SettingsContent" style="background-color: gray; border: 5px solid white; overflow-x: auto;">
-            <button style="position: absolute; width: 50px; margin-left: 453px; margin-top: 5px;" onclick="showContent('')">X</button>
+            <button class="closeBtn" onclick="showContent('')">X</button>
             <h1>Settings</h1>
             <button style="border: 3px solid darkred; background-color: red; border-radius: 10px;" onclick="resetGame()">Reset Data</button>
             <button style="border: 3px solid darkgreen; background-color: lime; border-radius: 10px;" onclick="saveGame()">Save</button>
@@ -66,7 +66,7 @@
             <p id="LevelSoftcapTxt" style="color: blue;">Level: ^1.1 req.</p>
         </div>
         <div class="ui content" id="PrestigeContent" style="background-color: darkcyan; border: 5px solid cyan;">
-            <button style="position: absolute; width: 50px; margin-left: 453px; margin-top: 5px; border-color: cyan; background-color: darkcyan;" onclick="showContent('')">X</button>
+            <button class="closeBtn" onclick="showContent('')">X</button>
             <h1 style="color: cyan;">Prestige</h1>
             <p style="color: cyan;">Reset your points and levels, and their upgrades, in return you get Prestige Points</p>
             <h2 id="PrestigePointGainTxt" style="color: cyan;">You will gain +0 Prestige Points on reset</h2>
@@ -74,7 +74,7 @@
             <button class="ui resetBtn" style="border-color: cyan; color: cyan; background-color: rgb(0, 101, 101);" onclick="RESETS.prestige.reset(false)">Prestige</button>
         </div>
         <div class="ui content" id="UpgradeTreeContent" style="background-color: green; border: 5px solid lime; overflow: hidden auto;">
-            <button style="position: absolute; width: 50px; margin-left: 453px; margin-top: 5px; border-color: lime; background-color: green;" onclick="showContent('')">X</button>
+            <button class="closeBtn" onclick="showContent('')">X</button>
             <h1 style="color: lime;">Upgrade your tree</h1>
             <p style="color: lime;">Resets all Points, Level and Prestige Content, also resets Automation</p>
             <h2 id="UpgradeTreeReqTxt" style="color: lime;">You need level 25</h2>
@@ -111,7 +111,7 @@
         </div>
 
         <div class="ui content" id="EnergyContent" style="background-color: rgb(134, 134, 0); border: 5px solid yellow; overflow: hidden auto;">
-            <button style="position: absolute; width: 50px; margin-left: 453px; margin-top: 5px; border-color: yellow; background-color: rgb(134, 134, 0);" onclick="showContent('')">X</button>
+            <button class="closeBtn" onclick="showContent('')">X</button>
             <h1 style="color: yellow;">Energy</h1>
             <p style="color: yellow;">Resets EVERYTHING before this, including the tree upgrader.</p>
             <h3 style="color: yellow;" id="EnergyGainTxt">You will gain +0 Energy on reset</h3>
