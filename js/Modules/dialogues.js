@@ -306,7 +306,7 @@ let cid = null
 
 let isChat = false
 let charindx = 0
-let typingInterval = null
+let ti = null
 
 function startDialogue(dialogueId) {
     let d = DIALOGUES[dialogueId];
@@ -337,14 +337,14 @@ function showDialogLine() {
     charindx = 0
     isChat = true
 
-    clearInterval(typingInterval)
+    clearInterval(ti)
 
-    typingInterval = setInterval(() => {
+    ti = setInterval(() => {
         alltxt.textContent += line.txt[charindx]
         charindx++
 
         if (charindx >= line.txt.length) {
-            clearInterval(typingInterval)
+            clearInterval(ti)
             isChat = false
         }
     }, 100)
@@ -353,17 +353,17 @@ function showDialogLine() {
 function nextDialogLine() {
     let line = current[cline]
 
-    if (line.next === null) {
-        player.dialogues_triggered[cid] = true;
-        endDialogue(); 
-        return;
-    }
-
     if (isChat) {
-        clearInterval(typingInterval)
+        clearInterval(ti)
         document.getElementById("DialogueTxt").textContent = current[cline].txt;
 
         isChat = false;
+        return;
+    }
+
+    if (line.next === null) {
+        player.dialogues_triggered[cid] = true;
+        endDialogue(); 
         return;
     }
 
@@ -376,7 +376,7 @@ function endDialogue() {
     cline = null;
     cid = null;
 
-    clearInterval(typingInterval);
+    clearInterval(ti);
     isChat = false;
 
     gamePaused = false;
