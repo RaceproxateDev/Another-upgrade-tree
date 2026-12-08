@@ -16,8 +16,8 @@ let startCamY = 0;
 let selectedupg = null;
 
 let cz = 1;
-const min_zoom = 0.3;
-const max_zoom = 3;
+const min_zoom = 0.6;
+const max_zoom = 2.5;
 
 function drawTreeUpgs(location) {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
