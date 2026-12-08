@@ -53,7 +53,11 @@ const TREE_UPGS = {
             let lvl = new OmegaNum(player.TreeUpgrades[1] || 0);
 
             return lvl.gte(this.max); 
-        }
+        },
+
+        getCurr() {
+            return player.points;
+        },
     },
 
     2: {
@@ -110,7 +114,11 @@ const TREE_UPGS = {
             let lvl = new OmegaNum(player.TreeUpgrades[2] || 0);
 
             return lvl.gte(this.max); 
-        }
+        },
+
+        getCurr() {
+            return player.points;
+        },
     },
 
     3: {
@@ -167,7 +175,11 @@ const TREE_UPGS = {
             let lvl = new OmegaNum(player.TreeUpgrades[3] || 0);
 
             return lvl.gte(this.max); 
-        }
+        },
+
+        getCurr() {
+            return player.points;
+        },
     },
 
     4: {
@@ -224,7 +236,11 @@ const TREE_UPGS = {
             let lvl = new OmegaNum(player.TreeUpgrades[4] || 0);
 
             return lvl.gte(this.max); 
-        }
+        },
+
+        getCurr() {
+            return player.points;
+        },
     },
 
     5: {
@@ -284,7 +300,11 @@ const TREE_UPGS = {
             let lvl = new OmegaNum(player.TreeUpgrades[5] || 0);
 
             return lvl.gte(this.max); 
-        }
+        },
+
+        getCurr() {
+            return player.points;
+        },
     },
 
     6: {
@@ -341,7 +361,11 @@ const TREE_UPGS = {
             let lvl = new OmegaNum(player.TreeUpgrades[6] || 0);
 
             return lvl.gte(this.max); 
-        }
+        },
+
+        getCurr() {
+            return player.points;
+        },
     },
 
     'lvl1': {
@@ -397,7 +421,11 @@ const TREE_UPGS = {
             let lvl = new OmegaNum(player.TreeUpgrades['lvl1'] || 0);
 
             return lvl.gte(this.max); 
-        }
+        },
+
+        getCurr() {
+            return player.level;
+        },
     },
 
     'lvl2': {
@@ -453,7 +481,11 @@ const TREE_UPGS = {
             let lvl = new OmegaNum(player.TreeUpgrades['lvl2'] || 0);
 
             return lvl.gte(this.max); 
-        }
+        },
+
+        getCurr() {
+            return player.level;
+        },
     },
 
     7: {
@@ -510,7 +542,11 @@ const TREE_UPGS = {
             let lvl = new OmegaNum(player.TreeUpgrades[7] || 0);
 
             return lvl.gte(this.max); 
-        }
+        },
+
+        getCurr() {
+            return player.points;
+        },
     },
 
     'lvl3': {
@@ -566,7 +602,11 @@ const TREE_UPGS = {
             let lvl = new OmegaNum(player.TreeUpgrades['lvl3'] || 0);
 
             return lvl.gte(this.max); 
-        }
+        },
+
+        getCurr() {
+            return player.level;
+        },
     },
 
     8: {
@@ -623,7 +663,11 @@ const TREE_UPGS = {
             let lvl = new OmegaNum(player.TreeUpgrades[8] || 0);
 
             return lvl.gte(this.max); 
-        }
+        },
+
+        getCurr() {
+            return player.points;
+        },
     },
 
     'P1': {
@@ -680,7 +724,11 @@ const TREE_UPGS = {
             let lvl = new OmegaNum(player.TreeUpgrades['P1'] || 0);
 
             return lvl.gte(this.max); 
-        }
+        },
+
+        getCurr() {
+            return player.prestige.points;
+        },
     },
 
     'P2': {
@@ -737,7 +785,11 @@ const TREE_UPGS = {
             let lvl = new OmegaNum(player.TreeUpgrades['P2'] || 0);
 
             return lvl.gte(this.max); 
-        }
+        },
+
+        getCurr() {
+            return player.prestige.points;
+        },
     },
 
     'P3': {
@@ -794,7 +846,11 @@ const TREE_UPGS = {
             let lvl = new OmegaNum(player.TreeUpgrades['P3'] || 0);
 
             return lvl.gte(this.max); 
-        }
+        },
+
+        getCurr() {
+            return player.prestige.points;
+        },
     },
 
     'P4': {
@@ -851,7 +907,11 @@ const TREE_UPGS = {
             let lvl = new OmegaNum(player.TreeUpgrades['P4'] || 0);
 
             return lvl.gte(this.max); 
-        }
+        },
+
+        getCurr() {
+            return player.prestige.points;
+        },
     },
 
     'P5': {
@@ -914,7 +974,11 @@ const TREE_UPGS = {
             let lvl = new OmegaNum(player.TreeUpgrades['P5'] || 0);
 
             return lvl.gte(this.max); 
-        }
+        },
+
+        getCurr() {
+            return player.prestige.points;
+        },
     },
 
     'P6': {
@@ -971,7 +1035,11 @@ const TREE_UPGS = {
             let lvl = new OmegaNum(player.TreeUpgrades['P6'] || 0);
 
             return lvl.gte(this.max); 
-        }
+        },
+
+        getCurr() {
+            return player.prestige.points;
+        },
     },
 
     
@@ -1029,7 +1097,11 @@ const TREE_UPGS = {
             let lvl = new OmegaNum(player.TreeUpgrades['Au1'] || 0);
 
             return lvl.gte(this.max); 
-        }
+        },
+
+        getCurr() {
+            return player.points;
+        },
     },
 
     'P7': {
@@ -1086,7 +1158,11 @@ const TREE_UPGS = {
             let lvl = new OmegaNum(player.TreeUpgrades['P7'] || 0);
 
             return lvl.gte(this.max); 
-        }
+        },
+
+        getCurr() {
+            return player.prestige.points;
+        },
     },
 
     'P8': {
@@ -1143,7 +1219,11 @@ const TREE_UPGS = {
             let lvl = new OmegaNum(player.TreeUpgrades['P8'] || 0);
 
             return lvl.gte(this.max); 
-        }
+        },
+
+        getCurr() {
+            return player.prestige.points;
+        },
     },
 
     'P9': {
@@ -1200,7 +1280,11 @@ const TREE_UPGS = {
             let lvl = new OmegaNum(player.TreeUpgrades['P9'] || 0);
 
             return lvl.gte(this.max); 
-        }
+        },
+
+        getCurr() {
+            return player.prestige.points;
+        },
     },
 
     9: {
@@ -1257,7 +1341,11 @@ const TREE_UPGS = {
             let lvl = new OmegaNum(player.TreeUpgrades[9] || 0);
 
             return lvl.gte(this.max); 
-        }
+        },
+
+        getCurr() {
+            return player.points;
+        },
     },
 
     10: {
@@ -1314,7 +1402,11 @@ const TREE_UPGS = {
             let lvl = new OmegaNum(player.TreeUpgrades[10] || 0);
 
             return lvl.gte(this.max); 
-        }
+        },
+
+        getCurr() {
+            return player.points;
+        },
     },
 
     11: {
@@ -1371,7 +1463,11 @@ const TREE_UPGS = {
             let lvl = new OmegaNum(player.TreeUpgrades[11] || 0);
 
             return lvl.gte(this.max); 
-        }
+        },
+
+        getCurr() {
+            return player.points;
+        },
     },
 
     'P10': {
@@ -1428,7 +1524,11 @@ const TREE_UPGS = {
             let lvl = new OmegaNum(player.TreeUpgrades['P10'] || 0);
 
             return lvl.gte(this.max); 
-        }
+        },
+
+        getCurr() {
+            return player.prestige.points;
+        },
     },
 
     'lvl4': {
@@ -1484,7 +1584,11 @@ const TREE_UPGS = {
             let lvl = new OmegaNum(player.TreeUpgrades['lvl4'] || 0);
 
             return lvl.gte(this.max); 
-        }
+        },
+
+        getCurr() {
+            return player.level;
+        },
     },
 
     'PB1': {
@@ -1541,7 +1645,11 @@ const TREE_UPGS = {
             let lvl = new OmegaNum(player.TreeUpgrades['PB1'] || 0);
 
             return lvl.gte(this.max); 
-        }
+        },
+
+        getCurr() {
+            return player.prestige.points;
+        },
     },
 
     'EN1': {
@@ -1598,7 +1706,11 @@ const TREE_UPGS = {
             let lvl = new OmegaNum(player.TreeUpgrades['EN1'] || 0);
 
             return lvl.gte(this.max); 
-        }
+        },
+
+        getCurr() {
+            return player.Energy.energy;
+        },
     },
 
     'EN2': {
@@ -1655,7 +1767,11 @@ const TREE_UPGS = {
             let lvl = new OmegaNum(player.TreeUpgrades['EN2'] || 0);
 
             return lvl.gte(this.max); 
-        }
+        },
+
+        getCurr() {
+            return player.Energy.energy;
+        },
     },
 
     'EN3': {
@@ -1712,7 +1828,11 @@ const TREE_UPGS = {
             let lvl = new OmegaNum(player.TreeUpgrades['EN3'] || 0);
 
             return lvl.gte(this.max); 
-        }
+        },
+
+        getCurr() {
+            return player.Energy.energy;
+        },
     },
 
     'EN4': {
@@ -1769,7 +1889,11 @@ const TREE_UPGS = {
             let lvl = new OmegaNum(player.TreeUpgrades['EN4'] || 0);
 
             return lvl.gte(this.max); 
-        }
+        },
+
+        getCurr() {
+            return player.Energy.energy;
+        },
     },
 
     'EN5': {
@@ -1826,7 +1950,11 @@ const TREE_UPGS = {
             let lvl = new OmegaNum(player.TreeUpgrades['EN5'] || 0);
 
             return lvl.gte(this.max); 
-        }
+        },
+
+        getCurr() {
+            return player.Energy.energy;
+        },
     },
 
     'EN6': {
@@ -1883,7 +2011,11 @@ const TREE_UPGS = {
             let lvl = new OmegaNum(player.TreeUpgrades['EN6'] || 0);
 
             return lvl.gte(this.max); 
-        }
+        },
+
+        getCurr() {
+            return player.Energy.energy;
+        },
     },
 
     'EN7': {
@@ -1940,7 +2072,11 @@ const TREE_UPGS = {
             let lvl = new OmegaNum(player.TreeUpgrades['EN7'] || 0);
 
             return lvl.gte(this.max); 
-        }
+        },
+
+        getCurr() {
+            return player.Energy.energy;
+        },
     },
 
     'EN8': {
@@ -1997,7 +2133,11 @@ const TREE_UPGS = {
             let lvl = new OmegaNum(player.TreeUpgrades['EN8'] || 0);
 
             return lvl.gte(this.max); 
-        }
+        },
+
+        getCurr() {
+            return player.Energy.energy;
+        },
     },
 
     'EN9': {
@@ -2054,7 +2194,11 @@ const TREE_UPGS = {
             let lvl = new OmegaNum(player.TreeUpgrades['EN9'] || 0);
 
             return lvl.gte(this.max); 
-        }
+        },
+
+        getCurr() {
+            return player.Energy.energy;
+        },
     },
 
     'EN10': {
@@ -2111,7 +2255,11 @@ const TREE_UPGS = {
             let lvl = new OmegaNum(player.TreeUpgrades['EN10'] || 0);
 
             return lvl.gte(this.max); 
-        }
+        },
+
+        getCurr() {
+            return player.Energy.energy;
+        },
     },
 
     'ENQ1': {
@@ -2168,7 +2316,11 @@ const TREE_UPGS = {
             let lvl = new OmegaNum(player.TreeUpgrades['ENQ1'] || 0);
 
             return lvl.gte(this.max); 
-        }
+        },
+
+        getCurr() {
+            return player.Energy.energy;
+        },
     },
 
     'EN11': {
@@ -2225,7 +2377,11 @@ const TREE_UPGS = {
             let lvl = new OmegaNum(player.TreeUpgrades['EN11'] || 0);
 
             return lvl.gte(this.max); 
-        }
+        },
+
+        getCurr() {
+            return player.Energy.energy;
+        },
     },
 
     'EN12': {
@@ -2282,7 +2438,11 @@ const TREE_UPGS = {
             let lvl = new OmegaNum(player.TreeUpgrades['EN12'] || 0);
 
             return lvl.gte(this.max); 
-        }
+        },
+
+        getCurr() {
+            return player.Energy.energy;
+        },
     },
 
     'EN13': {
@@ -2339,6 +2499,10 @@ const TREE_UPGS = {
             let lvl = new OmegaNum(player.TreeUpgrades['EN13'] || 0);
 
             return lvl.gte(this.max); 
-        }
+        },
+
+        getCurr() {
+            return player.Energy.energy;
+        },
     },
 }

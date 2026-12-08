@@ -36,6 +36,15 @@ function drawTreeUpgs(location) {
         let isHovered = (hupg === x);
         let currsize = isHovered ? upg.size * 0.95 : upg.size;
 
+        let canAfford = !upg.isMax() && upg.getCurr().gte(upg.getCost());
+
+        if (canAfford) {
+            ctx.shadowColor = "lime";
+            ctx.shadowBlur = 20;
+            ctx.fillStyle = "lime";
+            ctx.fillRect(upg.x - currsize / 2, upg.y - currsize / 2, currsize, currsize);
+            ctx.shadowBlur = 0;
+        }
 
         ctx.fillStyle = upg.style.backgroundColor;
         ctx.fillRect(upg.x - currsize / 2, upg.y - currsize / 2, currsize, currsize);
