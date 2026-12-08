@@ -467,7 +467,7 @@ const TREE_UPGS = {
         x: 600,
         y: 500,
 
-        cost: new OmegaNum(30000),
+        cost: new OmegaNum(20000),
         scale: new OmegaNum(1),
         max: new OmegaNum(1),
 
@@ -597,7 +597,7 @@ const TREE_UPGS = {
             return new OmegaNum(1);
         },
 
-        unlocked() { return TREE_UPGS[7].isMax() },
+        unlocked() { return TREE_UPGS[7].isMax() || TREE_UPGS[8].isMax() },
 
         getCost() {
             return this.cost.mul(this.scale.pow(player.TreeUpgrades[8]));
@@ -648,7 +648,7 @@ const TREE_UPGS = {
             branchcolor: "cyan",
         },
 
-        branches: [],
+        branches: [8],
 
         effect() {
             return new OmegaNum(3);
@@ -742,7 +742,7 @@ const TREE_UPGS = {
 
     'P3': {
         title: "Prestiged Points",
-        desc() { return `Another buyable, increases your point gain by 100%` },
+        desc() { return `Another buyable. Increases your point gain by 100%` },
         number: "P3",
         curr: "Prestige Points",
         type: "Prestige",
@@ -1459,7 +1459,7 @@ const TREE_UPGS = {
             return new OmegaNum(1);
         },
 
-        unlocked() { return TREE_UPGS['lvl3'].isMax() },
+        unlocked() { return TREE_UPGS['lvl3'].isMax() || TREE_UPGS['lvl4'].isMax() },
 
         getCost() {
             return this.cost.mul(this.scale.pow(player.TreeUpgrades['lvl4']));
