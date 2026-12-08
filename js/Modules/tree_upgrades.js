@@ -1433,7 +1433,7 @@ const TREE_UPGS = {
 
     'lvl4': {
         title: "???",
-        desc() { return `Unlock ??? <p style='color: red;'>[PERMANENT]</p>` },
+        desc() { return `Unlock a new reset layer. <p style='color: red;'>[PERMANENT]</p>` },
         number: "L4",
         curr: "Levels",
         type: "Level[P]",
