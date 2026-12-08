@@ -15,11 +15,16 @@ let startCamY = 0;
 
 let selectedupg = null;
 
+let cz = 1;
+const min_zoom = 0.3;
+const max_zoom = 3;
+
 function drawTreeUpgs(location) {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     ctx.save();
     ctx.translate(camx, camy);
+    ctx.scale(cz,cz);
 
     drawBranches(location);
 
@@ -108,7 +113,7 @@ canvas.addEventListener("contextmenu", (event) => {
     const mouseX = event.clientX - rect.left;
     const mouseY = event.clientY - rect.top;
 
-    let c = getClickedUpgrade(TREE_UPGS, mouseX - camx, mouseY - camy);
+    let c = getClickedUpgrade(TREE_UPGS, (mouseX - camx) / cz, (mouseY - camy) / cz);
 
     if (c !== null) {
         TREE_UPGS[c].buyMax();
@@ -127,7 +132,7 @@ canvas.addEventListener("click", (event) => {
     const mouseX = event.clientX - rect.left;
     const mouseY = event.clientY - rect.top;
 
-    let c = getClickedUpgrade(TREE_UPGS, mouseX - camx, mouseY - camy);
+    let c = getClickedUpgrade(TREE_UPGS, (mouseX - camx) / cz, (mouseY - camy) / cz);
 
     if (didDrag) {
         didDrag = false;
@@ -149,7 +154,7 @@ canvas.addEventListener("mousemove", (event) => {
     const mouseY = event.clientY - rect.top;
 
     let prevHupg = hupg;
-    hupg = getClickedUpgrade(TREE_UPGS, mouseX - camx, mouseY - camy);
+    hupg = getClickedUpgrade(TREE_UPGS, (mouseX - camx) / cz, (mouseY - camy) / cz);
 
     if (hupg !== prevHupg) {
         drawTreeUpgs(TREE_UPGS);
@@ -168,6 +173,26 @@ canvas.addEventListener("mousedown", (event) => {
     startCamX = camx;
     startCamY = camy;
 });
+
+canvas.addEventListener("wheel", (event)=>{
+    event.preventDefault();
+
+    const r = canvas.getBoundingClientRect();
+    const mx = event.clientX;
+    const my = event.clientY;
+
+    const oz = cz;
+    const f = event.deltaY < 0 ? 1.1 : 1 / 1.1;
+
+    cz = Math.max(min_zoom, Math.min(max_zoom, cz * f));
+    
+    const zf = cz / oz;
+
+    camx = mx - (mx - camx) * zf;
+    camy = my - (my - camy) * zf;
+
+    drawTreeUpgs(TREE_UPGS);
+}, {passive: false});
 
 window.addEventListener("mousemove", (event) => {
     if (!isDragging || gamePaused === true) return;
