@@ -229,7 +229,7 @@ const TREE_UPGS = {
 
     5: {
         title: "Different upgrade!",
-        desc() { return `Multiply your point gain based on Points \n\n Current: ${format(this.effect())}x Points` },
+        desc() { return `Multiply your point gain based on points <br> Current: ${format(this.effect())}x Points` },
         number: "5",
         curr: "Points",
         type: "Points",
@@ -346,7 +346,7 @@ const TREE_UPGS = {
 
     'lvl1': {
         title: "A level upgrade?",
-        desc() { return `Double your XP gain <br><br> NOTE: level upgrades does not subtract levels` },
+        desc() { return `Double your XP gain <br><br> NOTE: level upgrades doesn't subtract levels` },
         number: "L1",
         curr: "Levels",
         type: "Level",
@@ -571,7 +571,7 @@ const TREE_UPGS = {
 
     8: {
         title: "New things...",
-        desc() { return `Unlock a new thing <p style="color: red;">[PERMANENT]</p>` },
+        desc() { return `Unlock a reset layer. <p style="color: red;">[PERMANENT]</p>` },
         number: "8",
         curr: "Points",
         type: "Points[P]",
@@ -628,7 +628,7 @@ const TREE_UPGS = {
 
     'P1': {
         title: "Classic Boost II",
-        desc() { return `First Prestige Upgrade! Triple your Point gain` },
+        desc() { return `First Prestige upgrade! Triple your point gain` },
         number: "P1",
         curr: "Prestige Points",
         type: "Prestige",
@@ -742,7 +742,7 @@ const TREE_UPGS = {
 
     'P3': {
         title: "Prestiged Points",
-        desc() { return `Another buyable, Increases your Point gain by 100%` },
+        desc() { return `Another buyable, increases your point gain by 100%` },
         number: "P3",
         curr: "Prestige Points",
         type: "Prestige",
@@ -856,7 +856,7 @@ const TREE_UPGS = {
 
     'P5': {
         title: "Special upgrade II",
-        desc() { return `Multiply your Point gain based on Prestige Points <br><br> Current: ${format(this.effect())}x Points <p style='color: red;'>[Hardcapped at 5,000x]</p>` },
+        desc() { return `Multiply your point gain based on prestige points <br><br> Current: ${format(this.effect())}x Points <p style='color: red;'>[Hardcapped at 5,000x]</p>` },
         number: "P5",
         curr: "Prestige Points",
         type: "Prestige",
@@ -977,7 +977,7 @@ const TREE_UPGS = {
     
     'Au1': {
         title: "Point Automator",
-        desc() { return `Automate Point Upgrades.` },
+        desc() { return `Automate point upgrades.` },
         number: "Au1",
         curr: "Points",
         type: "Automation",
@@ -1091,7 +1091,7 @@ const TREE_UPGS = {
 
     'P8': {
         title: "Self Boosting",
-        desc() { return `Duplicates your Prestige Point gain.` },
+        desc() { return `Duplicates your prestige point gain.` },
         number: "P8",
         curr: "Prestige Points",
         type: "Prestige",
@@ -1148,7 +1148,7 @@ const TREE_UPGS = {
 
     'P9': {
         title: "Extension",
-        desc() { return `Unlock More Point Upgrades` },
+        desc() { return `Unlock more point Upgrades` },
         number: "P9",
         curr: "Prestige Points",
         type: "Prestige",
@@ -1319,7 +1319,7 @@ const TREE_UPGS = {
 
     11: {
         title: "Point to Prestige",
-        desc() { return `Doubles your Prestige Point Gain` },
+        desc() { return `Doubles your prestige point Gain` },
         number: "11",
         curr: "Points",
         type: "Points",
@@ -1489,7 +1489,7 @@ const TREE_UPGS = {
 
     'PB1': {
         title: "XP Gainer",
-        desc() { return `Multiply your XP by 1.5 every level!` },
+        desc() { return `Multiply your XP by 1.5 every level.` },
         number: "PB1",
         curr: "Prestige Points",
         type: "Prestige",
@@ -1717,7 +1717,7 @@ const TREE_UPGS = {
 
     'EN4': {
         title: "Energical Keeper I",
-        desc() { return `Keep Point upgrades on Prestige` },
+        desc() { return `Keep point upgrades on prestige` },
         number: "EN4",
         curr: "Energy",
         type: "Energy",
@@ -1774,7 +1774,7 @@ const TREE_UPGS = {
 
     'EN5': {
         title: "Energical Boost I",
-        desc() { return `Well, this is a great Energy upgrade because it gives you ^1.25 Points!` },
+        desc() { return `Well, this is a great energy upgrade because it gives you ^1.25 points!` },
         number: "EN5",
         curr: "Energy",
         type: "Energy",
@@ -1831,7 +1831,7 @@ const TREE_UPGS = {
 
     'EN6': {
         title: "Energical Automation I",
-        desc() { return `It feels all very repetitive, isn't it? well, with this upgrade, automate Prestige upgrades!` },
+        desc() { return `It feels very repetitive, isn't it? Well, with this upgrade, automate Prestige upgrades!` },
         number: "EN6",
         curr: "Energy",
         type: "Energy",
@@ -2002,7 +2002,7 @@ const TREE_UPGS = {
 
     'EN9': {
         title: "Passiver I",
-        desc() { return `Prestiging again and again and again... It's boring! Why don't we make that u can get passive Prestige Point gain? Get +1% of Prestige Points that u would gain on reset/s` },
+        desc() { return `Doing prestige resets again and again and again... It's boring! Why don't we make that u can get passive prestige point gain? Get +1% of prestige points that u would gain on reset/s` },
         number: "EN9",
         curr: "Energy",
         type: "Energy",
@@ -2059,7 +2059,7 @@ const TREE_UPGS = {
 
     'EN10': {
         title: "Energy Energizer I",
-        desc() { return `Resetting for Energy again and again for just a bit of Energy... Doubles Energy gain!` },
+        desc() { return `Resetting for energy again and again for just a bit of Energy... Doubles Energy gain!` },
         number: "EN10",
         curr: "Energy",
         type: "Energy",
@@ -2116,7 +2116,7 @@ const TREE_UPGS = {
 
     'ENQ1': {
         title: "Energized QoL I",
-        desc() { return `Going from one point to another is tiring, unlock the Teleporter! (Also unlock the Point, Prestige and Energy teleporters) <br> <p style='color: red;'>[PERMANENT]</p>` },
+        desc() { return `Going from one point to another is tiring, unlock the Teleporter! (Also unlock the point, prestige and energy teleporters) <br> <p style='color: red;'>[PERMANENT]</p>` },
         number: "ENQ1",
         curr: "Energy",
         type: "Energy[P]",
@@ -2230,7 +2230,7 @@ const TREE_UPGS = {
 
     'EN12': {
         title: "Energized Energy",
-        desc() { return `Triples your Energy gain!` },
+        desc() { return `Triples your energy gain!` },
         number: "EN12",
         curr: "Energy",
         type: "Energy",
@@ -2287,7 +2287,7 @@ const TREE_UPGS = {
 
     'EN13': {
         title: "Energized Energy",
-        desc() { return `Unlock a new side reset layer. [Soon]` },
+        desc() { return `Unlock a new side reset layer. [SOON]` },
         number: "EN12",
         curr: "Energy",
         type: "Energy",
