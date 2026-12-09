@@ -176,6 +176,13 @@ body, html {
     margin: 0;
 }
 
-@media (min-width: 600px) {
-    
+@media (max-width: 600px) {
+    * {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    html {
+        font-size: 12px;
+    }
 }
