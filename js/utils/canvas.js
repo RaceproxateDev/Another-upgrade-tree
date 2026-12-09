@@ -20,7 +20,8 @@ const min_zoom = 0.6;
 const max_zoom = 2.5;
 
 function drawTreeUpgs(location) {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+    ctx.clearRect(0, 0, canvas.width / devicePixelRatio, canvas.height / devicePixelRatio);
 
     ctx.save();
     ctx.translate(camx, camy);
@@ -87,8 +88,13 @@ function drawBranches(location) {
 }
 
 function resizeCanvas() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+    const dpr = window.devicePixelRatio || 1;
+
+    canvas.width = window.innerWidth * dpr;
+    canvas.height = window.innerHeight * dpr;
+
+    canvas.style.width = `${window.innerWidth}px`
+    canvas.style.height = `${window.innerHeight}px`
 
     drawTreeUpgs(TREE_UPGS);
 };
@@ -163,6 +169,7 @@ canvas.addEventListener("mousemove", (event) => {
     const mouseY = event.clientY - rect.top;
 
     let prevHupg = hupg;
+    
     hupg = getClickedUpgrade(TREE_UPGS, (mouseX - camx) / cz, (mouseY - camy) / cz);
 
     if (hupg !== prevHupg) {
@@ -187,8 +194,8 @@ canvas.addEventListener("wheel", (event)=>{
     event.preventDefault();
 
     const r = canvas.getBoundingClientRect();
-    const mx = event.clientX;
-    const my = event.clientY;
+    const mx = (event.clientX - r.left);
+    const my = (event.clientY - r.top);
 
     const oz = cz;
     const f = event.deltaY < 0 ? 1.1 : 1 / 1.1;
