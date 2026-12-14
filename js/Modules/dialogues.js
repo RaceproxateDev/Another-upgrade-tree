@@ -149,12 +149,12 @@ const DIALOGUES = {
 
         1: {
             name: "???",
-            txt: "I think it's time... for the next reset layer.",
+            txt: "I think it's time for the next reset layer.",
             next: 2,
         },
         2: {
             name: "???",
-            txt: "Well... you reached level 25 and you progressed a lot.",
+            txt: "Well, you reached level 25 and you progressed a lot.",
             next: 3,
         },
         3: {

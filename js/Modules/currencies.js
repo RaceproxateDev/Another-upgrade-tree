@@ -58,6 +58,7 @@ const CURRENCIES = {
             if (TREE_UPGS['P7'].isMax()) mult = mult.times(TREE_UPGS['P7'].effect())
             if (TREE_UPGS[10].isMax()) mult = mult.times(TREE_UPGS[10].effect())
             if (TREE_UPGS['P10'].isMax()) mult = mult.times(TREE_UPGS['P10'].effect())
+            if (player.level.gte(20) && TREE_UPGS['P10'].isMax()) mult = mult.times(2.5)
             if (UPG_TREE_MILESTONES[1].isCompleted()) mult = mult.pow(1.5)
             if (UPG_TREE_MILESTONES[2].isCompleted()) mult = mult.times(10)
             if (UPG_TREE_MILESTONES[3].isCompleted()) mult = mult.times(UPG_TREE_MILESTONES[3].effect())

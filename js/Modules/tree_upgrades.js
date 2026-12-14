@@ -1176,7 +1176,7 @@ const TREE_UPGS = {
         x: 550,
         y: 1350,
 
-        cost: new OmegaNum(800),
+        cost: new OmegaNum(600),
         scale: new OmegaNum(1),
         max: new OmegaNum(1),
 
@@ -1237,7 +1237,7 @@ const TREE_UPGS = {
         x: 600,
         y: 1450,
 
-        cost: new OmegaNum(2000),
+        cost: new OmegaNum(1500),
         scale: new OmegaNum(1),
         max: new OmegaNum(1),
 
@@ -1472,7 +1472,7 @@ const TREE_UPGS = {
 
     'P10': {
         title: "The last boost",
-        desc() { return `100x XP` },
+        desc() { return `100x XP and 2.5x XP if you have level 20+` },
         number: "P10",
         curr: "Prestige Points",
         type: "Prestige",
