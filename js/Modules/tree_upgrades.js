@@ -2020,7 +2020,7 @@ const TREE_UPGS = {
 
     'EN7': {
         title: "Energical Keeper II",
-        desc() { return `Why don't we keep that automation upgrade? Keeps Automation upgrades on tree upgrade` },
+        desc() { return `Why don't we keep that automation upgrade? Keeps Automation upgrades on Energy` },
         number: "EN7",
         curr: "Energy",
         type: "Energy",

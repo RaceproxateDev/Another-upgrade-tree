@@ -31,7 +31,7 @@ const RESETS = {
     upgrade: {
         keepUpgs() {
             let keep = []
-            if (TREE_UPGS['EN7'].isMax()) keep.push("Automation")
+            
 
             return keep
         },
@@ -58,6 +58,12 @@ const RESETS = {
 
     energy: {
         keepMilestones() { return [] },
+        keepUpgs() {
+            let k = [];
+            if (TREE_UPGS['EN7'].isMax()) k.push("Automation")
+            
+            return k;
+        },
 
         reset(force, nokeep = false) {
             if (force || (player.prestige.points.gte(1e10) && player.level.gte(50))) {
@@ -72,7 +78,13 @@ const RESETS = {
                     if (!this.keepMilestones().includes(player.tree_upgrader.Milestones[x]) || nokeep) player.tree_upgrader.Milestones[x] = false;
                 }
 
-                RESETS.upgrade.reset(true, true);
+                for (let x in TREE_UPGS) {
+                    if (["Prestige", "Automation"].includes(TREE_UPGS[x].type) && (nokeep || !this.keepUpgs().includes(TREE_UPGS[x].type))) {
+                        player.TreeUpgrades[x] = new OmegaNum(0)
+                    }
+                }
+
+                RESETS.prestige.reset(true, true);
             }
         }
     }
