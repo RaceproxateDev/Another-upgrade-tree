@@ -161,7 +161,7 @@ canvas.addEventListener("click", (event) => {
 
 let hupg = null;
 
-canvas.addEventListener("mousemove", (event) => {
+canvas.addEventListener("pointermove", (event) => {
     if (gamePaused === true) return;
 
     const rect = canvas.getBoundingClientRect();
@@ -177,7 +177,7 @@ canvas.addEventListener("mousemove", (event) => {
     }
 });
 
-canvas.addEventListener("mousedown", (event) => {
+canvas.addEventListener("pointerdown", (event) => {
     if (event.button !== 0) return;
     
     isDragging = true;
@@ -188,6 +188,8 @@ canvas.addEventListener("mousedown", (event) => {
 
     startCamX = camx;
     startCamY = camy;
+
+    canvas.setPointerCapture(event.pointerId);
 });
 
 canvas.addEventListener("wheel", (event)=>{
@@ -241,7 +243,7 @@ canvas.addEventListener("touchmove", (e)=> {
     const zof = cz / oz;
 
     camx = mx - (lx - r.left - camx) * zof;
-    camy = my - (lY - r.top - camy) * zof;
+    camy = my - (ly - r.top - camy) * zof;
 
     ld = d;
     lx = mx + r.left;
@@ -262,7 +264,7 @@ canvas.addEventListener("touchend", (e)=>{
     }
 })
 
-window.addEventListener("mousemove", (event) => {
+window.addEventListener("pointermove", (event) => {
     if (!isDragging || gamePaused === true) return;
 
     let dx = event.clientX - dragStartX;
@@ -279,7 +281,7 @@ window.addEventListener("mousemove", (event) => {
     drawTreeUpgs(TREE_UPGS);
 })
 
-window.addEventListener("mouseup", (event) => {
+window.addEventListener("pointerup", (event) => {
     isDragging = false;
     canvas.style.cursor = "default";
 });
