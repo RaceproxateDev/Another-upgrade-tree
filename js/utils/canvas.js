@@ -216,8 +216,17 @@ canvas.addEventListener("wheel", (event)=>{
 let ld = 0;
 let lx = 0, ly = 0;
 
+let ts = false;
+let tsx = 0, tsy = 0;
+let tm = false;
+
 canvas.addEventListener("touchstart", (e)=> {
-    if (e.touches.length===2){
+    if (e.touches.length===1) {
+        tsx = e.touches[0].clientX;
+        tsy = e.touches[0].clientY;
+        tm = true;
+    }
+    else if (e.touches.length===2){
         const a = e.touches[0];
         const b = e.touches[1];
 
@@ -228,6 +237,13 @@ canvas.addEventListener("touchstart", (e)=> {
 }, { passive: true });
 
 canvas.addEventListener("touchmove", (e)=> {
+    if (e.touches.length === 1) {
+        const to = e.touches[0];
+
+        if (Math.abs(to.clientX - tsx) > 10 || Math.abs(to.clientY - tsy) > 10) {
+            tm = true;
+        }
+    }
     if (e.touches.length !== 2) return;
 
     e.preventDefault();
@@ -263,7 +279,7 @@ canvas.addEventListener("touchend", (e)=>{
     } else if (e.touches.length === 1) {
         ld = 0;
 
-        if (e.changedTouches.length === 1) {
+        if (!tm && e.changedTouches.length === 1) {
             const t = e.changedTouches[0];
             const r = canvas.getBoundingClientRect();
 
