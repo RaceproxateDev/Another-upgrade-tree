@@ -178,6 +178,7 @@ canvas.addEventListener("pointermove", (event) => {
 });
 
 canvas.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "touch") return;
     if (event.button !== 0) return;
     
     isDragging = true;
@@ -259,8 +260,19 @@ canvas.addEventListener("touchend", (e)=>{
         ld = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
         lx = (a.clientX + b.clientX) / 2;
         ly = (a.clientY + b.clientY) / 2;
-    } else {
+    } else if (e.touches.length === 1) {
         ld = 0;
+
+        if (e.changedTouches.length === 1) {
+            const t = e.changedTouches[0];
+            const r = canvas.getBoundingClientRect();
+
+            const mx = (t.clientX - r.left - camx) / cz;
+            const my = (t.clientY - r.top - camy) / cz;
+
+            const u = getClickedUpgrade(TREE_UPGS, mx, my);
+            if (u !== null) clickUpg(TREE_UPGS, u);
+        }
     }
 })
 
