@@ -224,7 +224,7 @@ canvas.addEventListener("touchstart", (e)=> {
     if (e.touches.length===1) {
         tsx = e.touches[0].clientX;
         tsy = e.touches[0].clientY;
-        tm = true;
+        tm = false;
     }
     else if (e.touches.length===2){
         const a = e.touches[0];
@@ -276,7 +276,7 @@ canvas.addEventListener("touchend", (e)=>{
         ld = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
         lx = (a.clientX + b.clientX) / 2;
         ly = (a.clientY + b.clientY) / 2;
-    } else if (e.touches.length === 1) {
+    } else if (e.touches.length === 0) {
         ld = 0;
 
         if (!tm && e.changedTouches.length === 1) {
