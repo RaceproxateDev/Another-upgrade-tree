@@ -4,7 +4,7 @@ const DIALOGUES = {
 
         1: {
             name: "???",
-            txt: "Hello, wellcome to my incremental game...",
+            txt: "Hello, welcome to my incremental game.",
             next: 2,
         },
         2: {
