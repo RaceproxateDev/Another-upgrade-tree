@@ -210,6 +210,58 @@ canvas.addEventListener("wheel", (event)=>{
     drawTreeUpgs(TREE_UPGS);
 }, {passive: false});
 
+let ld = 0;
+let lx = 0, ly = 0;
+
+canvas.addEventListener("touchstart", (e)=> {
+    if (e.touches.length===2){
+        const a = e.touches[0];
+        const b = e.touches[1];
+
+        ld = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+        lx = (a.clientX + b.clientX) / 2;
+        ly = (a.clientY + b.clientY) / 2;
+    }
+}, { passive: true });
+
+canvas.addEventListener("touchmove", (e)=> {
+    if (e.touches.length !== 2) return;
+
+    e.preventDefault();
+
+    const a = e.touches[0], b = e.touches[1], r = canvas.getBoundingClientRect();
+    const d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+
+    const mx = (a.clientX + b.clientX) / 2 - r.left;
+    const my = (a.clientY + b.clientY) / 2 - r.top;
+
+    const oz = cz;
+
+    cz = Math.max(min_zoom, Math.min(max_zoom, cz * d / ld));
+    const zof = cz / oz;
+
+    camx = mx - (lx - r.left - camx) * zof;
+    camy = my - (lastY - r.top - camy) * zf;
+
+    ld = d;
+    lx = mx + r.left;
+    ly = my + r.top;
+
+    drawTreeUpgs(TREE_UPGS);
+}, { passive: false });
+
+canvas.addEventListener("touchend", (e)=>{
+    if (e.touches.length === 2) {
+        const a = e.touches[0], b = e.touches[1];
+
+        ld = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+        lx = (a.clientX + b.clientX) / 2;
+        ly = (a.clientY + b.clientY) / 2;
+    } else {
+        ld = 0;
+    }
+})
+
 window.addEventListener("mousemove", (event) => {
     if (!isDragging || gamePaused === true) return;
 

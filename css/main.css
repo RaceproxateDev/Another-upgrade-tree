@@ -33,6 +33,8 @@ body, html {
     display: block;   
     position: absolute;
     z-index: 1;
+
+    touch-action: none;
 }
 
 .ui {

@@ -1045,10 +1045,10 @@ const TREE_UPGS = {
     
     'Au1': {
         title: "Point Automator",
-        desc() { return `Automate point upgrades.` },
+        desc() { return `Automate point upgrades. <br> <span style='color: red;'>[PERMANENT]</span>` },
         number: "Au1",
         curr: "Points",
-        type: "Automation",
+        type: "Automation[P]",
         size: 50,
 
         x: 850,
