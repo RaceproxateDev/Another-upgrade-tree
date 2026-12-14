@@ -241,7 +241,7 @@ canvas.addEventListener("touchmove", (e)=> {
     const zof = cz / oz;
 
     camx = mx - (lx - r.left - camx) * zof;
-    camy = my - (lastY - r.top - camy) * zf;
+    camy = my - (lY - r.top - camy) * zof;
 
     ld = d;
     lx = mx + r.left;
