@@ -60,7 +60,6 @@ const RESETS = {
         keepMilestones() { return [] },
         keepUpgs() {
             let k = [];
-            if (TREE_UPGS['EN7'].isMax()) k.push("Automation")
             
             return k;
         },
@@ -78,13 +77,7 @@ const RESETS = {
                     if (!this.keepMilestones().includes(player.tree_upgrader.Milestones[x]) || nokeep) player.tree_upgrader.Milestones[x] = false;
                 }
 
-                for (let x in TREE_UPGS) {
-                    if (["Prestige", "Automation"].includes(TREE_UPGS[x].type) && (nokeep || !this.keepUpgs().includes(TREE_UPGS[x].type))) {
-                        player.TreeUpgrades[x] = new OmegaNum(0)
-                    }
-                }
-
-                RESETS.prestige.reset(true, true);
+                RESETS.upgrade.reset(true, true);
             }
         }
     }
